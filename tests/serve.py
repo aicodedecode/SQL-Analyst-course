@@ -1,4 +1,4 @@
-"""Serve the site under /sql-analyst-course/ like GitHub Pages does.
+"""Serve the site under /SQL-Analyst-course/ like GitHub Pages does.
 
     python tests/serve.py [port]      # default 8765
 
@@ -8,7 +8,7 @@ and a directory URL without a trailing slash redirects (as on GitHub Pages).
 import http.server, os, sys, posixpath, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PREFIX = "/sql-analyst-course"
+PREFIX = "/SQL-Analyst-course"
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):

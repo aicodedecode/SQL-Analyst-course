@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Full quality gate against a local server that mimics GitHub Pages.
 # Usage: bash tests/run_all.sh                                                  (local)
-#        bash tests/run_all.sh https://aicodedecode.github.io/sql-analyst-course/  (live)
+#        bash tests/run_all.sh https://aicodedecode.github.io/SQL-Analyst-course/  (live)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-BASE="${1:-http://127.0.0.1:8765/sql-analyst-course/}"
+BASE="${1:-http://127.0.0.1:8765/SQL-Analyst-course/}"
 if [[ "$BASE" == http://127.0.0.1* ]]; then
   python tests/serve.py 8765 >/dev/null 2>&1 &
   SERVER=$!

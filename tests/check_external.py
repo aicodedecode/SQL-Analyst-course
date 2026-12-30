@@ -15,9 +15,9 @@ for f in files:
     for u in re.findall(r'href="(https?://[^"#]+)', open(f, encoding="utf-8").read()):
         urls.add(u)
 # canonical/OG URLs point at the published site itself; they are checked by the live crawl instead
-urls = {u for u in urls if not u.startswith("https://aicodedecode.github.io/sql-analyst-course")}
+urls = {u for u in urls if not u.startswith("https://aicodedecode.github.io/SQL-Analyst-course")}
 if SKIP_OWN:
-    urls = {u for u in urls if "github.com/aicodedecode/sql-analyst-course" not in u}
+    urls = {u for u in urls if "github.com/aicodedecode/SQL-Analyst-course" not in u}
 
 
 def check(u):

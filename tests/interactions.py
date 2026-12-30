@@ -9,7 +9,7 @@ about page export/reset, 404 page, keyboard shortcut Ctrl+Enter. Zero console er
 """
 import json, re, sys
 
-BASE = next((a for a in sys.argv[1:] if a.startswith("http")), "http://127.0.0.1:8765/sql-analyst-course/")
+BASE = next((a for a in sys.argv[1:] if a.startswith("http")), "http://127.0.0.1:8765/SQL-Analyst-course/")
 results, errors = [], []
 
 

@@ -17,9 +17,9 @@ CONTENT = os.path.join(HERE, "content")
 sys.path.insert(0, HERE)
 import mdparse  # noqa: E402
 
-SITE_URL = "https://aicodedecode.github.io/sql-analyst-course/"
+SITE_URL = "https://aicodedecode.github.io/SQL-Analyst-course/"
 SITE_NAME = "SQL for Data Analysts"
-REPO_URL = "https://github.com/aicodedecode/sql-analyst-course"
+REPO_URL = "https://github.com/aicodedecode/SQL-Analyst-course"
 TODAY = date.today().isoformat()
 QUIZ_PASS, EXAM_PASS = 70, 75
 VERSION = "1"
@@ -755,15 +755,15 @@ def build_misc(stats, schema):
                              scripts=["assets/js/learn.js"]))
     # 404
     body = ('<div class="wrap narrow nf"><p class="nf-code" aria-hidden="true">SELECT * FROM pages WHERE url = ?<br>-- 0 rows</p><h1>Page not found</h1>'
-            '<p class="lede">That page does not exist, or it moved.</p><p><a class="btn btn-primary" href="/sql-analyst-course/">Course home</a> '
-            '<a class="btn btn-ghost" href="/sql-analyst-course/search.html">Search</a></p></div>')
+            '<p class="lede">That page does not exist, or it moved.</p><p><a class="btn btn-primary" href="/SQL-Analyst-course/">Course home</a> '
+            '<a class="btn btn-ghost" href="/SQL-Analyst-course/search.html">Search</a></p></div>')
     html404 = page("404.html", "Page not found", body, "This page of the SQL for Data Analysts course could not be found.")
-    html404 = html404.replace('data-root="./"', 'data-root="/sql-analyst-course/"').replace('href="favicon', 'href="/sql-analyst-course/favicon') \
-        .replace('href="assets/', 'href="/sql-analyst-course/assets/').replace('src="assets/', 'src="/sql-analyst-course/assets/') \
-        .replace('href="index.html"', 'href="/sql-analyst-course/"').replace('href="search.html"', 'href="/sql-analyst-course/search.html"') \
-        .replace('href="about.html"', 'href="/sql-analyst-course/about.html"')
+    html404 = html404.replace('data-root="./"', 'data-root="/SQL-Analyst-course/"').replace('href="favicon', 'href="/SQL-Analyst-course/favicon') \
+        .replace('href="assets/', 'href="/SQL-Analyst-course/assets/').replace('src="assets/', 'src="/SQL-Analyst-course/assets/') \
+        .replace('href="index.html"', 'href="/SQL-Analyst-course/"').replace('href="search.html"', 'href="/SQL-Analyst-course/search.html"') \
+        .replace('href="about.html"', 'href="/SQL-Analyst-course/about.html"')
     for href, _ in NAV:
-        html404 = html404.replace(f'href="{href}"', f'href="/sql-analyst-course/{href}"')
+        html404 = html404.replace(f'href="{href}"', f'href="/SQL-Analyst-course/{href}"')
     PAGES.remove("404.html") if "404.html" in PAGES else None
     with open(os.path.join(ROOT, "404.html"), "w") as f:
         f.write(html404)

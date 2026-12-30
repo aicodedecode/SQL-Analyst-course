@@ -2,7 +2,7 @@
 
     python tests/crawl.py [BASE_URL] [--part N/M] [--out results.json] [--no-browser]
 
-Default BASE_URL is http://127.0.0.1:8765/sql-analyst-course/ (start tests/serve.py first).
+Default BASE_URL is http://127.0.0.1:8765/SQL-Analyst-course/ (start tests/serve.py first).
 For each internal HTML page it asserts:
   * HTTP 200 for the page and for every internal link and asset it references
   * zero console errors or warnings, zero page errors, zero failed requests
@@ -14,7 +14,7 @@ import json, re, sys, urllib.request, urllib.error, urllib.parse
 from html.parser import HTMLParser
 
 args = [a for a in sys.argv[1:]]
-BASE = next((a for a in args if a.startswith("http")), "http://127.0.0.1:8765/sql-analyst-course/")
+BASE = next((a for a in args if a.startswith("http")), "http://127.0.0.1:8765/SQL-Analyst-course/")
 PART = next((args[i + 1] for i, a in enumerate(args) if a == "--part"), "1/1")
 OUT = next((args[i + 1] for i, a in enumerate(args) if a == "--out"), None)
 NO_BROWSER = "--no-browser" in args

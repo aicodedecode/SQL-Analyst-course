@@ -3,7 +3,7 @@
 A free, self-paced course that takes a learner from no SQL to job-ready data analyst. Every lesson has a live
 SQL editor that runs in the browser on a realistic company database, and every exercise is checked automatically.
 
-**Live site:** https://aicodedecode.github.io/sql-analyst-course/
+**Live site:** https://aicodedecode.github.io/SQL-Analyst-course/
 
 ![Course home page](assets/img/og-image.png)
 
@@ -64,8 +64,8 @@ python tools/make_icons.py      # favicon, touch icon, Open Graph image
 
 ```bash
 python -m playwright install chromium
-bash tests/run_all.sh                                                   # local server under /sql-analyst-course/
-bash tests/run_all.sh https://aicodedecode.github.io/sql-analyst-course/  # the live site
+bash tests/run_all.sh                                                   # local server under /SQL-Analyst-course/
+bash tests/run_all.sh https://aicodedecode.github.io/SQL-Analyst-course/  # the live site
 ```
 
 The gate runs: content validation (every SQL block executed), HTML parsing and structure checks, external link

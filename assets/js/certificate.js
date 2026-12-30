@@ -44,7 +44,7 @@
       x.fillText('from SQL fundamentals to window functions, cohorts and query performance,', W / 2, 660);
       x.fillText('passing every module quiz and the final exam (best score ' + d.exam.best + '%).', W / 2, 710);
       var dt = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-      x.font = '600 30px "Source Sans 3", sans-serif'; x.fillText(dt, W / 2 - 330, 900); x.fillText('aicodedecode.github.io/sql-analyst-course', W / 2 + 250, 900);
+      x.font = '600 30px "Source Sans 3", sans-serif'; x.fillText(dt, W / 2 - 330, 900); x.fillText('aicodedecode.github.io/SQL-Analyst-course', W / 2 + 250, 900);
       x.fillStyle = '#535c67'; x.font = '400 24px "Source Sans 3", sans-serif'; x.fillText('Date', W / 2 - 330, 940); x.fillText('Course website', W / 2 + 250, 940);
       x.font = '400 20px "Source Sans 3", sans-serif'; x.fillText('Self-paced course. Generated in the learner\u2019s browser; not an accredited qualification.', W / 2, 1030);
       document.getElementById('cert-out').hidden = false;
