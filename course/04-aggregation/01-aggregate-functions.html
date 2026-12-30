@@ -184,7 +184,7 @@ FROM products;</textarea></div><div class="ed-bar"><button type="button" class="
   and <code>MAX</code> the latest. That only works because the format is ISO. Dates stored as <code>'02-May-2025'</code> would sort
   by day number, which is meaningless; you will fix those in the data-cleaning module.</li>
 </ul>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Using COUNT(column) when you mean "how many rows"</span></p><code>COUNT(email)</code> is not "how many customers"; it is "how many customers have an email". If the column contains
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Using COUNT(column) when you mean "how many rows"</span></p><p><code>COUNT(email)</code> is not "how many customers"; it is "how many customers have an email". If the column contains
 NULLs, the two differ (574 vs 600 here). Use <code>COUNT(*)</code> for rows, <code>COUNT(col)</code> only when "has a value" is the
 question, and <code>COUNT(DISTINCT col)</code> for "how many different".</p>
 <p>[!warning] Aggregates and plain columns do not mix without GROUP BY

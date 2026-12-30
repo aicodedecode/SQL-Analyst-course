@@ -158,7 +158,7 @@ FROM employees
 LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p><code>wrong_pct</code> is 0 for every rating below 5 (because <code>4 / 5</code> is <code>0</code>) and 100 for a 5. Writing <code>100.0</code> makes one side
 a decimal, so the whole calculation keeps its fraction. Employees with no rating get <code>NULL</code> in both columns.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Dividing two integer columns</span></p><code>quantity / 2</code>, <code>rating / 5</code> or a count divided by a count silently loses the fraction in SQLite, PostgreSQL and
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Dividing two integer columns</span></p><p><code>quantity / 2</code>, <code>rating / 5</code> or a count divided by a count silently loses the fraction in SQLite, PostgreSQL and
 SQL Server. Multiply by <code>1.0</code> (or <code>100.0</code> for a percentage) before dividing, or <code>CAST</code> one side to a decimal type.
 Columns stored as <code>REAL</code>, such as <code>unit_price</code>, are already safe.</p>
 <p>[!dialect] Division in other databases

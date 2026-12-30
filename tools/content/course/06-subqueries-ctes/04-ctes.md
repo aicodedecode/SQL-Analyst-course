@@ -172,7 +172,7 @@ ORDER BY month;
 > **PostgreSQL 12+** inlines a CTE that is referenced once and has no side effects, and materializes one referenced
 > two or more times; `MATERIALIZED` / `NOT MATERIALIZED` override this. Before version 12, every CTE was
 > materialized, which made CTEs an "optimization fence" and is why older advice says CTEs are slow. **SQL Server**
-> never materializes a CTE: each reference re-runs it, so a CTE used three times may be computed three times; use a
+> has no materialize option: each reference is expanded into the plan, so a CTE used three times may be computed three times; use a
 > temp table (`#name`) to compute once. **MySQL 8** decides automatically between merging and materializing and has
 > no `MATERIALIZED` keyword. **SQLite** materializes a CTE that is used more than once unless you say otherwise.
 > All of them return the same **result**; only the speed differs.

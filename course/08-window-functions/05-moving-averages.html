@@ -116,7 +116,7 @@ ORDER BY day;</textarea></div><div class="ed-bar"><button type="button" class="b
 <p>On 14 February the frame starts on 6 February: nine calendar days. The average is also of "days that had sales",
 so quiet days are ignored instead of counting as zero, which flatters the number. (The <code>WINDOW w AS (...)</code> clause
 names a window so three functions can share it; lesson 6 covers it.)</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Calling a 7-row frame a 7-day average when dates are missing</span></p><code>ROWS BETWEEN 6 PRECEDING AND CURRENT ROW</code> means "the last seven rows that exist". If the table skips days with no
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Calling a 7-row frame a 7-day average when dates are missing</span></p><p><code>ROWS BETWEEN 6 PRECEDING AND CURRENT ROW</code> means "the last seven rows that exist". If the table skips days with no
 activity, the window silently stretches across more days and skips the zeros. Either fill in every date first or
 use a frame defined on the date value, and check <code>days_spanned</code> (or row counts) before you publish.</p></aside>
 <h2 id="fix-1-a-date-spine-then-rows">Fix 1: a date spine, then ROWS</h2>

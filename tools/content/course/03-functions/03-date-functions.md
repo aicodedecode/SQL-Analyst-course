@@ -197,7 +197,7 @@ FROM orders;
 > `DATEDIFF(month, '2025-01-31', '2025-02-01')` is 1 and `DATEDIFF(year, '2025-12-31', '2026-01-01')` is 1. MySQL's
 > `DATEDIFF(end, start)` takes the **later date first** and only counts days. Weekday numbers differ too: SQLite
 > and PostgreSQL use 0 for Sunday, MySQL's `DAYOFWEEK` uses 1 for Sunday, and SQL Server's `DATEPART(weekday, d)`
-> depends on the server's `DATEFIRST` setting. Check the documentation before you trust a weekday number.
+> depends on the session's `DATEFIRST` setting. Check the documentation before you trust a weekday number.
 
 ## Practice
 

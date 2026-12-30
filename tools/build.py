@@ -107,7 +107,7 @@ def callouts(h):
         typ, title, rest = mm.group(1).lower(), mm.group(2).strip(), mm.group(3)
         label = CALLOUT_TITLES.get(typ, typ.title())
         rest = rest.strip()
-        if rest and not rest.startswith("<"):
+        if rest and not re.match(r"<(p|ul|ol|pre|div|table|figure|blockquote|h[1-6])[\s>]", rest):
             rest = "<p>" + rest
         if rest.endswith("</p>") is False and rest and not rest.endswith(">"):
             rest += "</p>"

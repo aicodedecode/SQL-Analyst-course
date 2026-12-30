@@ -143,7 +143,7 @@ NULL when the denominator is 0, and anything divided by NULL is NULL:</p>
 <p>Use <code>1.0 * numerator / NULLIF(denominator, 0)</code> as your default pattern for every rate. Wrap it in
 <code>COALESCE(..., 0)</code> only if the business agrees that "no visitors" should display as a 0% rate rather than blank.</p>
 <h2 id="average-of-ratios-vs-ratio-of-totals">Average of ratios vs ratio of totals</h2>
-<p>Per-device conversion rates are about 18.3%, 10.0% and 12.6%. Their simple average is 13.6%, but the overall rate
+<p>Per-device conversion rates are about 18.3%, 10.0% and 12.6%. Their simple average is 13.7%, but the overall rate
 is 300 purchasers / 2,320 visitors = 12.9%. Mobile has the most visitors and the lowest rate, and a simple average
 ignores that weight. For an overall rate, divide the totals; do not average the group rates.</p>
 <h2 id="share-of-total">Share of total</h2>

@@ -185,7 +185,7 @@ equality in <code>ON</code>.</p></aside>
   <span class="k">ON</span> e.department_id = d.department_id
 <span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
 <span class="k">GROUP</span> <span class="k">BY</span> d.department_name;</code></pre></figure>
-<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">Avoid NATURAL JOIN</span></p><code>NATURAL JOIN</code> joins on <strong>every</strong> column whose name appears in both tables. <code>orders NATURAL JOIN stores</code>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">Avoid NATURAL JOIN</span></p><p><code>NATURAL JOIN</code> joins on <strong>every</strong> column whose name appears in both tables. <code>orders NATURAL JOIN stores</code>
 would match on <code>store_id</code> <em>and</em> <code>region</code>, silently dropping the 97 orders above. Name your join columns.</p></aside>
 <h2 id="the-old-comma-syntax">The old comma syntax</h2>
 <p>You will meet older code that lists tables with commas and puts the join condition in <code>WHERE</code>:</p>
@@ -199,7 +199,7 @@ WHERE o.store_id = s.store_id
 LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>It returns the same rows as the <code>JOIN ... ON</code> version. The risk is that forgetting the <code>WHERE</code> condition pairs
 every order with every store (2,957 x 10 = 29,570 rows) instead of raising an error. Write explicit <code>JOIN ... ON</code>.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Joining on the wrong columns</span></p><code>ON o.order_id = s.store_id</code> runs without complaint, because both are integers, and returns nonsense: order 3
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Joining on the wrong columns</span></p><p><code>ON o.order_id = s.store_id</code> runs without complaint, because both are integers, and returns nonsense: order 3
 paired with the Delhi store. The database checks only that the condition is true, not that it makes sense.
 Join a foreign key to the primary key it references, and sanity-check the row count afterwards.</p></aside>
 <h2 id="practice">Practice</h2>

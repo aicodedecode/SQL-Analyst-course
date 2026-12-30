@@ -125,7 +125,7 @@ FROM customers
 WHERE signup_date &gt;= &#x27;2025-01-01&#x27;
 ORDER BY signup_date
 LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Missing the last day because of the time part</span></p><code>order_date &lt;= '2025-12-31'</code> misses every order placed <em>during</em> 31 December, because <code>'2025-12-31 14:05:00'</code>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Missing the last day because of the time part</span></p><p><code>order_date &lt;= '2025-12-31'</code> misses every order placed <em>during</em> 31 December, because <code>'2025-12-31 14:05:00'</code>
 is greater than <code>'2025-12-31'</code>. Use a strict upper bound on the next day instead: <code>order_date &lt; '2026-01-01'</code>.</p></aside>
 <figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every order placed in 2025 (both bounds)</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Every order placed in 2025 (both bounds)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders_2025
 <span class="k">FROM</span> orders

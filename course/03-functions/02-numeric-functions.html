@@ -114,7 +114,7 @@ with counts, which are always integers:</p>
 FROM products;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>39 active products out of 46 gives <code>share_wrong</code> = 0 and <code>share_right</code> = 0.848. (<code>SUM</code> and <code>COUNT</code> are covered in
 <a href="../04-aggregation/01-aggregate-functions.html">COUNT, SUM, AVG, MIN and MAX</a>; here they just produce two integers.)</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Dividing two integers</span></p><code>active / total</code> with two integer columns or counts returns 0 for any share below 1. Multiply by <code>1.0</code> first
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Dividing two integers</span></p><p><code>active / total</code> with two integer columns or counts returns 0 for any share below 1. Multiply by <code>1.0</code> first
 (<code>1.0 * active / total</code>), or <code>CAST</code> one side to <code>REAL</code>. For a percentage, <code>100.0 * active / total</code> does both
 jobs at once. Put the <code>1.0</code> at the <strong>front</strong>: <code>active / total * 1.0</code> divides first and converts too late.</p></aside>
 <h2 id="modulo-the-remainder">Modulo: the remainder</h2>

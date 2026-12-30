@@ -201,9 +201,10 @@ FROM orders;</textarea></div><div class="ed-bar"><button type="button" class="bt
 <p>In standard SQL, single quotes mark <strong>text values</strong> and double quotes mark <strong>identifiers</strong> (table and column names):
 <code>WHERE "city" = 'Pune'</code>.</p>
 <aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Using double quotes for text values</span></p><p>SQLite is forgiving: if <code>"Corporate"</code> does not match any column, it quietly treats it as the text <code>'Corporate'</code>,
-so <code>WHERE segment = "Corporate"</code> appears to work. PostgreSQL and Snowflake reject it with "column Corporate does not
-exist", and SQL Server does too under its default settings (MySQL accepts it unless the <code>ANSI_QUOTES</code> mode is on). Worse, in SQLite, if a column with that name exists, the
-comparison silently uses the column instead. Always write text in single quotes.</p></aside>
+so <code>WHERE segment = "Corporate"</code> appears to work. PostgreSQL rejects it (<code>column "Corporate" does not exist</code>),
+Snowflake reports an invalid identifier, and SQL Server does too under its default settings. MySQL accepts it
+unless the <code>ANSI_QUOTES</code> mode is on. Worse, in SQLite, if a column with that name exists, the comparison
+silently uses the column instead. Always write text in single quotes.</p></aside>
 <figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Text in single quotes works everywhere</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Text in single quotes works everywhere</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> corporate_customers
 <span class="k">FROM</span> customers
 <span class="k">WHERE</span> segment = <span class="s">&#x27;Corporate&#x27;</span>;

@@ -253,10 +253,10 @@ FROM monthly
 WHERE orders &gt; (SELECT AVG(orders) FROM monthly)
 ORDER BY month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p><code>AS NOT MATERIALIZED</code> asks for inlining instead. Without either keyword, the database decides.</p>
-<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Materialization differs by database</span></p><strong>PostgreSQL 12+</strong> inlines a CTE that is referenced once and has no side effects, and materializes one referenced
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Materialization differs by database</span></p><p><strong>PostgreSQL 12+</strong> inlines a CTE that is referenced once and has no side effects, and materializes one referenced
 two or more times; <code>MATERIALIZED</code> / <code>NOT MATERIALIZED</code> override this. Before version 12, every CTE was
 materialized, which made CTEs an "optimization fence" and is why older advice says CTEs are slow. <strong>SQL Server</strong>
-never materializes a CTE: each reference re-runs it, so a CTE used three times may be computed three times; use a
+has no materialize option: each reference is expanded into the plan, so a CTE used three times may be computed three times; use a
 temp table (<code>#name</code>) to compute once. <strong>MySQL 8</strong> decides automatically between merging and materializing and has
 no <code>MATERIALIZED</code> keyword. <strong>SQLite</strong> materializes a CTE that is used more than once unless you say otherwise.
 All of them return the same <strong>result</strong>; only the speed differs.</p></aside>

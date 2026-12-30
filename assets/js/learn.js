@@ -71,9 +71,9 @@
     });
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-review]');
+    var b = e.target.closest('.review-item [data-review]');
     if (!b) return;
-    var item = b.closest('.review-item'), id = item.getAttribute('data-id'), r = d.review[id];
+    var item = b.closest('.review-item'); if (!item) return; var id = item.getAttribute('data-id'), r = d.review[id];
     if (!r) return;
     if (b.getAttribute('data-review') === 'ok') {
       r.step += 1;

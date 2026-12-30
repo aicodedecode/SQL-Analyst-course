@@ -109,7 +109,7 @@ SELECT &#x27;UNION&#x27;, COUNT(*)
 FROM (SELECT first_name, last_name FROM customers
       UNION
       SELECT first_name, last_name FROM employees) AS t;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
-<p><code>UNION</code> returns far fewer rows than the 820 people in the two tables, because Brightcart has many repeated
+<p><code>UNION</code> returns 688 rows, 132 fewer than the 820 people in the two tables, because Brightcart has many repeated
 first-and-last-name pairs. A mailing list built that way silently loses people.</p>
 <aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Using UNION when you mean "stack everything"</span></p><p>If the rows represent separate events, transactions or people, two identical-looking rows are still two
 things. <code>UNION</code> merges them and undercounts. Use <code>UNION ALL</code>, and include a key column (an id) when you do want
@@ -146,7 +146,7 @@ SELECT location, department_id FROM employees;</textarea></div><div class="ed-ba
 </code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT store_id AS value FROM stores WHERE store_id = 1
 UNION ALL
 SELECT store_name FROM stores WHERE store_id = 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
-<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Type rules in other databases</span></p><strong>PostgreSQL</strong> rejects it: <code>UNION types integer and text cannot be matched</code>. <strong>SQL Server</strong> converts every branch
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Type rules in other databases</span></p><p><strong>PostgreSQL</strong> rejects it: <code>UNION types integer and text cannot be matched</code>. <strong>SQL Server</strong> converts every branch
 to the type with the highest precedence (here <code>int</code>) and fails at run time when <code>'Brightcart Mumbai'</code> cannot be
 converted. <strong>MySQL</strong> quietly converts to a common type. Make types match yourself with <code>CAST</code> so the query behaves
 the same everywhere.</p></aside>

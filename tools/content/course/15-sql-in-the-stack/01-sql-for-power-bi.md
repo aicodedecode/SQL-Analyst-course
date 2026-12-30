@@ -20,7 +20,7 @@ tools do with your SQL and how to prepare data for them.
 
 Power BI (and most BI tools) can connect to a database in two main ways:
 
-| | Import | DirectQuery |
+| Aspect | Import | DirectQuery |
 |---|---|---|
 | Where the data lives | copied into Power BI's in-memory engine at refresh | stays in the database |
 | What the database sees | one big query per table at each refresh | a SQL query for every visual, every time a user filters |

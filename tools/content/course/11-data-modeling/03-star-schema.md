@@ -20,7 +20,7 @@ tables that describe them.
 
 A star schema has two kinds of table.
 
-| | Fact table | Dimension table |
+| Aspect | Fact table | Dimension table |
 |---|---|---|
 | Holds | Measurements of a business event: quantity, revenue, cost | Descriptive context: who, what, where, when |
 | Example rows | One per order line | One per product, customer, store, day |
@@ -212,7 +212,7 @@ GROUP BY c.category
 ORDER BY c.category;
 ```
 
-| | Star | Snowflake |
+| Aspect | Star | Snowflake |
 |---|---|---|
 | Dimensions | Denormalized, one table each | Normalized into several tables |
 | Joins per query | One per dimension | More |

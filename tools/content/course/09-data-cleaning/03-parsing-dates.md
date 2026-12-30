@@ -145,7 +145,7 @@ and every date function works on `created_date`.
 > system's documentation before writing the `substr` rule, and write the decision in a comment next to it.
 
 > [!dialect] Parsing functions in other databases
-> Real databases have format-driven parsers, but the detect-then-convert pattern stays the same. Use the "try"
+> Other databases have format-driven parsers, but the detect-then-convert pattern stays the same. Use the "try"
 > versions in SQL Server and Snowflake (`TRY_CONVERT`, `TRY_TO_DATE`) so one bad value returns NULL instead of
 > failing the whole query. SQL Server style 103 is dd/mm/yyyy, 111 is yyyy/mm/dd and 106 is "dd mon yyyy" (with
 > spaces).
@@ -161,25 +161,34 @@ FROM raw_leads;
 ```
 
 ```tsql
-SELECT COALESCE(TRY_CONVERT(date, created_at, 23),                        -- yyyy-mm-dd
-                TRY_CONVERT(date, created_at, 111),                       -- yyyy/mm/dd
-                TRY_CONVERT(date, created_at, 103),                       -- dd/mm/yyyy
-                TRY_CONVERT(date, REPLACE(created_at, '-', ' '), 106))    -- dd mon yyyy
-         AS created_date
+SELECT CASE
+         WHEN created_at LIKE '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+           THEN TRY_CONVERT(date, created_at, 23)                        -- yyyy-mm-dd
+         WHEN created_at LIKE '[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]'
+           THEN TRY_CONVERT(date, created_at, 111)                       -- yyyy/mm/dd
+         WHEN created_at LIKE '[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]'
+           THEN TRY_CONVERT(date, created_at, 103)                       -- dd/mm/yyyy
+         WHEN created_at LIKE '[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]'
+           THEN TRY_CONVERT(date, REPLACE(created_at, '-', ' '), 106)    -- dd mon yyyy
+       END AS created_date
 FROM raw_leads;
 ```
 
 ```mysql
-SELECT COALESCE(STR_TO_DATE(created_at, '%Y-%m-%d'),
-                STR_TO_DATE(created_at, '%Y/%m/%d'),
-                STR_TO_DATE(created_at, '%d/%m/%Y'),
-                STR_TO_DATE(created_at, '%d-%b-%Y')) AS created_date
+SELECT CASE
+         WHEN created_at REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' THEN STR_TO_DATE(created_at, '%Y-%m-%d')
+         WHEN created_at REGEXP '^[0-9]{4}/[0-9]{2}/[0-9]{2}$' THEN STR_TO_DATE(created_at, '%Y/%m/%d')
+         WHEN created_at REGEXP '^[0-9]{2}/[0-9]{2}/[0-9]{4}$' THEN STR_TO_DATE(created_at, '%d/%m/%Y')
+         WHEN created_at REGEXP '^[0-9]{2}-[A-Za-z]{3}-[0-9]{4}$' THEN STR_TO_DATE(created_at, '%d-%b-%Y')
+       END AS created_date
 FROM raw_leads;
 ```
 
-The `COALESCE` chains try each format in turn. That is only safe when the formats cannot be confused: a chain that
-tried `%m/%d/%Y` before `%d/%m/%Y` would happily read `01/08/2025` as 8 January. In production, prefer one explicit
-pattern test per branch, as in the PostgreSQL version.
+Every branch tests the pattern before it parses. A shorter-looking alternative chains the parsers with
+`COALESCE`, trying one format after another, but that is only safe when no value can be read in two formats: a
+chain that tried `%m/%d/%Y` before `%d/%m/%Y` would happily read `01/08/2025` as 8 January, and lenient parsers
+such as MySQL's `STR_TO_DATE` can accept part of a value in the wrong format instead of returning NULL. Keep one
+explicit pattern test per branch.
 
 ## Practice
 

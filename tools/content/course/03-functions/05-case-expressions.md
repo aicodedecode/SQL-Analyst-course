@@ -166,7 +166,7 @@ ORDER BY employee_id;
 
 ## Custom sort orders
 
-`ORDER BY region` sorts alphabetically (East, International, North, South, West). To impose a business order, sort
+`ORDER BY region` sorts the stores alphabetically (East, North, South, West). To impose a business order, sort
 by a `CASE` that maps each value to a number:
 
 ```sql Stores in the order the regional teams use

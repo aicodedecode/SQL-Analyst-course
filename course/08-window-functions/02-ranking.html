@@ -87,8 +87,9 @@ ORDER BY unit_price DESC, product_name;</textarea></div><div class="ed-bar"><but
 </tr>
 </tbody>
 </table></div>
-<p>Always give a ranking function an <code>ORDER BY</code> inside <code>OVER</code>: SQL Server and Oracle reject it without one, and the
-databases that accept it number the rows in no guaranteed order. Use <code>DESC</code> when "biggest" should be number 1.</p>
+<p>Always give a ranking function an <code>ORDER BY</code> inside <code>OVER</code>: SQL Server and Oracle reject it without one. The
+databases that accept it treat every row as tied, so <code>ROW_NUMBER</code> numbers the rows in no guaranteed order and
+<code>RANK</code> gives every row 1. Use <code>DESC</code> when "biggest" should be number 1.</p>
 <h2 id="ranking-inside-groups">Ranking inside groups</h2>
 <p>Add <code>PARTITION BY</code> and the numbering restarts at 1 in each partition:</p>
 <figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Price rank within each category</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Price rank within each category</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> category, product_name, unit_price,

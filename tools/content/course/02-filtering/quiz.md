@@ -92,7 +92,7 @@ You need promo codes that contain a literal underscore, such as `SAVE_10`, in SQ
 - [ ] `WHERE code LIKE '%\_%'` (no ESCAPE clause)
 > In `LIKE`, `_` is a wildcard for any one character, so `'%_%'` matches every non-empty code. SQLite has no
 > default escape character, so the backslash only works with `ESCAPE '\'`. In `GLOB`, `%` and `_` are ordinary
-> characters, so that pattern looks for a literal `%`.
+> characters, so that pattern matches only the exact text `%_%`.
 ```
 
 ```check

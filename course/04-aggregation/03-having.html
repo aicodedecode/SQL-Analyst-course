@@ -149,7 +149,7 @@ GROUP BY region
 HAVING MAX(order_date) &lt; &#x27;2025-12-31&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p><code>HAVING</code> can also combine conditions with <code>AND</code> and <code>OR</code>, exactly like <code>WHERE</code>:
 <code>HAVING COUNT(*) &gt;= 10 AND SUM(refund_amount) &gt; 50000</code>.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Putting row conditions in HAVING</span></p><code>HAVING region = 'West'</code> works when <code>region</code> is a grouping column, and returns the right answer. But it groups
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Putting row conditions in HAVING</span></p><p><code>HAVING region = 'West'</code> works when <code>region</code> is a grouping column, and returns the right answer. But it groups
 every region first and throws most groups away afterwards. Put conditions on plain columns in <code>WHERE</code>, so fewer
 rows are grouped and readers can see at a glance which filter applies to rows and which to groups. Keep <code>HAVING</code>
 for conditions on aggregates.</p></aside>
@@ -214,7 +214,7 @@ HAVING COUNT(*) &gt;= 10;</template></section>
 <span class="k">FROM</span> order_items
 <span class="k">GROUP</span> <span class="k">BY</span> product_id
 <span class="k">HAVING</span> <span class="f">SUM</span>(quantity) &gt;= <span class="m">150</span>
-<span class="k">ORDER</span> <span class="k">BY</span> units <span class="k">DESC</span>, product_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Two products sell 167 units, so <code>product_id</code> is needed as a tie-breaker to make the order fully defined.</p></details><template class="sol-src">SELECT product_id,
+<span class="k">ORDER</span> <span class="k">BY</span> units <span class="k">DESC</span>, product_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Several products tie on units (three sell exactly 167), so <code>product_id</code> is needed as a tie-breaker to make the order fully defined.</p></details><template class="sol-src">SELECT product_id,
        SUM(quantity) AS units
 FROM order_items
 GROUP BY product_id

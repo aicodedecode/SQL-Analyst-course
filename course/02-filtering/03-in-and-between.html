@@ -178,7 +178,7 @@ Ahmedabad, Bengaluru and Bhubaneswar but not Chennai, because <code>'Chennai'</c
 FROM customers
 WHERE city BETWEEN &#x27;A&#x27; AND &#x27;C&#x27;
 ORDER BY city;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
-<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">BETWEEN and IN elsewhere</span></p><code>IN</code>, <code>NOT IN</code> and <code>BETWEEN</code> behave the same in PostgreSQL, SQL Server and MySQL, including the NULL rules.
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">BETWEEN and IN elsewhere</span></p><p><code>IN</code>, <code>NOT IN</code> and <code>BETWEEN</code> behave the same in PostgreSQL, SQL Server and MySQL, including the NULL rules.
 The time-part trap is just as real with <code>DATETIME</code>, <code>DATETIME2</code> and <code>TIMESTAMP</code> columns. PostgreSQL adds
 <code>BETWEEN SYMMETRIC</code>, which accepts the two bounds in either order.</p></aside>
 <figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name, unit_price

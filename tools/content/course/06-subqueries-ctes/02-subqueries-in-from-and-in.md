@@ -11,8 +11,8 @@ review: A subquery in FROM is a temporary table you build, aggregate or filter i
 ---
 
 Finance asks: "What is our average order value?" Revenue is stored per order **line**, not per order, so
-`AVG(quantity * unit_price * (1 - discount))` would give the average line, about 3,647, which is not what they
-asked for. You first need one row per order with its total, and then the average of those totals. That is two
+`AVG(quantity * unit_price * (1 - discount))` would give the average line (about 3,647 for non-cancelled orders),
+which is not what they asked for. You first need one row per order with its total, and then the average of those totals. That is two
 aggregations stacked on top of each other, and a subquery in `FROM` lets you write exactly that.
 
 ## A subquery in FROM is a table you build

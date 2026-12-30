@@ -142,11 +142,11 @@ All 600 customers survive.
 > who lack orders, as long as every customer has a match in that table. The danger is only for tables linked to
 > the optional side.
 
-## Joining the same table twice
+## Following a chain of lookups
 
-Sometimes a query needs one table in two roles. `stores` has a manager (an employee), and every employee belongs
-to a department. To show each store with its manager's name and the manager's department, join `employees` and
-then `departments`:
+A join path does not have to pass through order lines. `stores` has a manager (an employee), and every employee
+belongs to a department. To show each store with its manager's name and the manager's department, join `employees`
+and then `departments`:
 
 ```sql Store managers and their departments
 SELECT s.store_name,
@@ -163,8 +163,8 @@ alias. That is the subject of the next lesson, [Self joins and hierarchies](04-s
 
 > [!dialect] Join syntax is the same everywhere
 > Chained `JOIN ... ON` works identically in PostgreSQL, SQL Server, MySQL and SQLite. Only string concatenation
-> differs in the last example: `||` in PostgreSQL, SQLite and Oracle; `+` or `CONCAT()` in SQL Server;
-> `CONCAT()` in MySQL (where `||` means logical OR by default).
+> differs in the last example: `||` in PostgreSQL, SQLite and Oracle; `+` or `CONCAT()` in SQL Server (SQL Server
+> 2025 and Azure SQL Database also accept `||`); `CONCAT()` in MySQL (where `||` means logical OR by default).
 
 ```tsql
 SELECT s.store_name,

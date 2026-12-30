@@ -94,8 +94,9 @@ The first plan needs `USE TEMP B-TREE FOR DISTINCT`. The second checks each cust
 at the first returned order. Both return 78 customers; the join produced 106 rows before `DISTINCT`.
 
 `WHERE c.customer_id IN (SELECT customer_id FROM orders WHERE status = 'Returned')` expresses the same semi-join,
-and PostgreSQL, SQL Server and SQLite usually plan `IN` and `EXISTS` the same way. Pick the one that reads most
-clearly; reach for `JOIN` when you need columns from the other table.
+and PostgreSQL and SQL Server usually plan `IN` and `EXISTS` the same way. SQLite does not: it builds the `IN`
+list once and runs a correlated `EXISTS` once per customer through the index, and both are fast here. Pick the one
+that reads most clearly; reach for `JOIN` when you need columns from the other table.
 
 For **"has none"** (an anti-join), prefer `NOT EXISTS`. `NOT IN` returns no rows at all if the subquery produces
 a single `NULL`:

@@ -129,7 +129,7 @@ GROUP BY c.segment
 ORDER BY c.segment;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>Each derived table has exactly one row per customer, so both joins are one-to-one and nothing multiplies. The
 order and subscription counts match the <code>COUNT(DISTINCT ...)</code> columns above, and the fee total is correct too.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Adding DISTINCT until the number looks right</span></p><code>SELECT DISTINCT</code> or <code>SUM(DISTINCT x)</code> hides the symptom, not the cause, and <code>SUM(DISTINCT x)</code> silently drops
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Adding DISTINCT until the number looks right</span></p><p><code>SELECT DISTINCT</code> or <code>SUM(DISTINCT x)</code> hides the symptom, not the cause, and <code>SUM(DISTINCT x)</code> silently drops
 genuine repeated values. When a total is inflated, find the join that changed the grain and pre-aggregate
 before it.</p></aside>
 <h2 id="joining-at-the-wrong-grain">Joining at the wrong grain</h2>

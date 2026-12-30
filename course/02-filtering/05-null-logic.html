@@ -79,7 +79,7 @@ including rows where email is missing. Compare the two counts:</p>
   (SELECT COUNT(*) FROM customers WHERE email IS NULL) AS using_is_null;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p><code>using_equals</code> is 0 and <code>using_is_null</code> is 26. SQLite accepts <code>= NULL</code> without complaint, and so do most
 databases, which is why this bug survives code review.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Writing = NULL or &lt;&gt; NULL</span></p><code>WHERE email = NULL</code> and <code>WHERE email &lt;&gt; NULL</code> both return zero rows, always. Use <code>IS NULL</code> and <code>IS NOT NULL</code>.
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Writing = NULL or &lt;&gt; NULL</span></p><p><code>WHERE email = NULL</code> and <code>WHERE email &lt;&gt; NULL</code> both return zero rows, always. Use <code>IS NULL</code> and <code>IS NOT NULL</code>.
 The same applies inside <code>CASE</code> and joins: any <code>=</code> against NULL is unknown.</p></aside>
 <h2 id="three-valued-logic">Three-valued logic</h2>
 <p>Because comparisons with NULL produce <strong>unknown</strong>, SQL conditions have three possible results: true, false and
@@ -203,7 +203,7 @@ WHERE discount_code IS NOT &#x27;DIWALI10&#x27;;</textarea></div><div class="ed-
 </tr>
 </tbody>
 </table></div>
-<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">NULL-safe comparison by database</span></p><code>IS DISTINCT FROM</code> works in PostgreSQL, in SQL Server 2022 and later, and in SQLite 3.39 and later.
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">NULL-safe comparison by database</span></p><p><code>IS DISTINCT FROM</code> works in PostgreSQL, in SQL Server 2022 and later, and in SQLite 3.39 and later.
 SQLite's <code>IS</code> / <code>IS NOT</code> work with any value, while PostgreSQL's <code>IS</code> only accepts <code>NULL</code>, <code>TRUE</code>, <code>FALSE</code> or
 <code>UNKNOWN</code> on the right. MySQL does not support <code>IS DISTINCT FROM</code>; it has the NULL-safe equality operator
 <code>&lt;=&gt;</code>, so "not equal, NULL-safe" is <code>NOT (a &lt;=&gt; b)</code>. The <code>OR col IS NULL</code> form works everywhere.</p></aside>

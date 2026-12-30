@@ -39,7 +39,7 @@ same value in both functions. In words: `PERCENT_RANK` is "share of the others b
 everyone at or below me".
 
 `CUME_DIST` is the natural tool for "top 10%": rows with `CUME_DIST() OVER (ORDER BY spend) > 0.9` are the
-customers whose spend is above that of at least 90% of all customers. As always, filter on it in an outer query.
+customers for whom more than 90% of all customers (themselves included) spend the same or less. As always, filter on it in an outer query.
 
 ## FIRST_VALUE: a value from the first row of the window
 
@@ -235,7 +235,7 @@ FROM dist
 WHERE cd > 0.9
 ORDER BY lifetime_spend DESC, customer_id;
 --- explain
-CUME_DIST is the share of customers spending the same or less. Above 0.9 means at least 90% of customers spend no
+CUME_DIST is the share of customers spending the same or less. Above 0.9 means more than 90% of customers spend no
 more than this one. The filter needs its own step because WHERE cannot see window results.
 ```
 

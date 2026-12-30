@@ -291,8 +291,8 @@ FROM months AS m
 LEFT JOIN monthly AS r ON r.month_start = m.month_start
 ORDER BY m.month_start;
 --- explain
-The starter returns only 22 rows because February 2024 and February 2025 had no returns. The spine supplies all 24
-months, and COALESCE turns the two missing months into 0.
+The starter returns only 21 rows because February 2024, June 2024 and February 2025 had no returns. The spine
+supplies all 24 months, and COALESCE turns the three missing months into 0.
 ```
 
 ```exercise

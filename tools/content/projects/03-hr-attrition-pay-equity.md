@@ -142,7 +142,7 @@ FROM counts
 ORDER BY year;
 --- explain
 Dividing by average headcount is the standard HR convention; dividing by end headcount would understate attrition
-in a growing company. Attrition has stayed between about 4.5% and 7.3%, low for retail, and fell in 2024 and 2025.
+in a growing company. Attrition has stayed between 4.0% and 7.3%, low for retail; it peaked in 2023 and fell in 2024 and 2025.
 ```
 
 ```exercise
@@ -314,11 +314,12 @@ rows stay in `salary_history`, so each year includes everyone employed at that A
 ```exercise
 title: 9. Do raises follow performance?
 ordered: true
-For the April 2025 revision, return one row per `performance_rating` (from `employees`; NULL is its own group)
-with `raises` and `avg_raise_pct` (rounded to 2 decimals). Sort by `performance_rating` with NULL first.
+For the April 2025 revision, return one row per `performance_rating` (from `employees`) with `performance_rating`,
+`raises` (number of 2025 raises) and `avg_raise_pct` (rounded to 2 decimals). Sort by `performance_rating`
+ascending.
 --- hint
 Compute raises as in task 8, keep rows where `effective_date` starts with `'2025'`, then join `employees` for the
-rating. In SQLite NULLs sort first in ascending order by default.
+rating, then group by `e.performance_rating`.
 --- solution
 WITH h AS (
   SELECT employee_id, effective_date, salary,
@@ -338,7 +339,8 @@ ORDER BY e.performance_rating;
 --- explain
 Rating 5 gets about 8.6% and rating 2 about 7.5%, but rating 1 gets slightly more than rating 3 and 4: raises
 barely track performance. Caveat for the memo: `performance_rating` is the current rating, not necessarily the one
-used in April 2025. PostgreSQL sorts NULLs last in ascending order; write `NULLS FIRST` there to match.
+used in April 2025. The 17 employees with no rating were all hired between June and October 2025, after the
+April revision, so they have no 2025 raise and no NULL group appears.
 ```
 
 ```exercise
@@ -368,7 +370,7 @@ recommend adding team leads under the Head of Sales, the CTO and the Head of Ope
 
 ## Findings to write up
 
-1. **Growth with low attrition.** Year-end headcount grew from 89 (2021) to 191 (2025). Annual attrition was 3.9%
+1. **Growth with low attrition.** Year-end headcount grew from 89 (2021) to 191 (2025). Annual attrition was 4.0%
    in 2022 (4 leavers), 7.3% in 2023 (9), 5.3% in 2024 (8) and 4.5% in 2025 (8, on average headcount of 179).
 2. **Where people leave.** Over the company's history Data & Analytics has lost 23.8% of everyone it employed (5 of
    21), Human Resources 22.2% (2 of 9), Customer Support 18.2% (4 of 22) and Sales 17.3% (9 of 52). Technology

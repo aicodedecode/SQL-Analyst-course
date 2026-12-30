@@ -112,5 +112,5 @@ In a Type 2 dimension with half-open ranges, an employee has versions valid from
 - [x] 33 lakh
 - [ ] Both rows
 - [ ] Neither row
-> With `valid_from <= D AND D < valid_to`, the first version ends just before 1 April 2025 and the second starts on it. If valid_to were inclusive but queried with half-open logic (or the reverse), the change day would return both rows or neither.
+> With `valid_from <= D AND D < valid_to`, the first version ends just before 1 April 2025 and the second starts on it. Mixing conventions breaks the boundary: `BETWEEN` on half-open ranges returns both rows on the change day, and half-open logic on inclusive ranges returns neither row on the day before it.
 ```

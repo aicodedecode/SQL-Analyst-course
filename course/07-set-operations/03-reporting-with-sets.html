@@ -154,8 +154,9 @@ ORDER BY line;</textarea></div><div class="ed-bar"><button type="button" class="
 compare across periods. Notes on getting it right:</p>
 <ul>
 <li>The <code>value</code> column must have one type. The first branch casts to <code>REAL</code> so that a later branch returning a
-  decimal (an average, a rate) fits. PostgreSQL and SQL Server need this to be explicit; <code>CAST(... AS NUMERIC(18, 2))</code>
-  is a common choice there.</li>
+  decimal (an average, a rate) fits. PostgreSQL and SQL Server resolve mixed numeric branches to a common type on
+  their own, but an explicit cast such as <code>CAST(... AS NUMERIC(18, 2))</code> keeps the output type predictable, and a
+  text branch mixed with numbers fails there.</li>
 <li>Each metric keeps its own filter, so you can mix "during 2025" metrics with "as of today" metrics. Say which is which
   in the label, as above.</li>
 <li>A <code>line</code> number fixes the display order.</li>

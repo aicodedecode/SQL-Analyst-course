@@ -191,7 +191,7 @@ list B", <code>EXCEPT</code> states it most directly and handles NULLs correctly
 <h2 id="precedence-use-subqueries-to-make-the-order-explicit">Precedence: use subqueries to make the order explicit</h2>
 <p>In standard SQL, PostgreSQL, SQL Server and MySQL, <code>INTERSECT</code> binds more tightly than <code>UNION</code> and <code>EXCEPT</code>, the way
 multiplication binds more tightly than addition. <strong>SQLite evaluates all set operators left to right with equal
-precedence.</strong> The same text can give different answers:</p>
+precedence</strong>, and so does Oracle. The same text can give different answers:</p>
 <figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">SQLite reads this as (1 UNION 2) INTERSECT 3</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: SQLite reads this as (1 UNION 2) INTERSECT 3</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="m">1</span> <span class="k">AS</span> x
 <span class="k">UNION</span>
 <span class="k">SELECT</span> <span class="m">2</span>
@@ -203,23 +203,25 @@ SELECT 2
 INTERSECT
 SELECT 3;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>SQLite returns no rows. PostgreSQL reads it as <code>1 UNION (2 INTERSECT 3)</code> and returns 1. When you mix operators,
-make the grouping explicit. Other databases accept parentheses around branches; SQLite does not, so use a subquery,
-which works everywhere:</p>
-<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Explicit grouping that works in every database</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: Explicit grouping that works in every database</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> x <span class="k">FROM</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">AS</span> x)
+make the grouping explicit. Other databases accept parentheses around branches; SQLite does not, so use aliased
+subqueries, which also work in PostgreSQL, SQL Server and MySQL (Oracle additionally needs <code>FROM dual</code> on constant
+SELECTs before version 23ai and no <code>AS</code> before a table alias):</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Explicit grouping with subqueries</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: Explicit grouping with subqueries</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> x <span class="k">FROM</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">AS</span> x) <span class="k">AS</span> a
 <span class="k">UNION</span>
-<span class="k">SELECT</span> * <span class="k">FROM</span> (<span class="k">SELECT</span> <span class="m">2</span> <span class="k">INTERSECT</span> <span class="k">SELECT</span> <span class="m">3</span>);
-</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT x FROM (SELECT 1 AS x)
+<span class="k">SELECT</span> x <span class="k">FROM</span> (<span class="k">SELECT</span> <span class="m">2</span> <span class="k">AS</span> x <span class="k">INTERSECT</span> <span class="k">SELECT</span> <span class="m">3</span>) <span class="k">AS</span> b;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT x FROM (SELECT 1 AS x) AS a
 UNION
-SELECT * FROM (SELECT 2 INTERSECT SELECT 3);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+SELECT x FROM (SELECT 2 AS x INTERSECT SELECT 3) AS b;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <h2 id="dialect-notes">Dialect notes</h2>
-<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">EXCEPT, MINUS and the ALL variants</span></p><strong>PostgreSQL</strong> supports <code>INTERSECT</code>, <code>EXCEPT</code> and the duplicate-keeping <code>INTERSECT ALL</code> and <code>EXCEPT ALL</code>.
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">EXCEPT, MINUS and the ALL variants</span></p><p><strong>PostgreSQL</strong> supports <code>INTERSECT</code>, <code>EXCEPT</code> and the duplicate-keeping <code>INTERSECT ALL</code> and <code>EXCEPT ALL</code>.
 <strong>SQL Server</strong> supports <code>INTERSECT</code> and <code>EXCEPT</code>, without <code>ALL</code>. <strong>MySQL</strong> added <code>INTERSECT</code> and <code>EXCEPT</code> (with
 <code>ALL</code>) in 8.0.31; on older versions you must use <code>IN</code>/<code>NOT EXISTS</code> or joins. <strong>Oracle</strong> calls <code>EXCEPT</code> <strong><code>MINUS</code></strong>;
 Oracle 21c and later also accept <code>EXCEPT</code>. <strong>SQLite</strong> supports <code>INTERSECT</code> and <code>EXCEPT</code> but not the <code>ALL</code> variants.</p></aside>
 <figure class="code dialect"><figcaption><span class="lang">Oracle</span><button type="button" class="btn-copy" aria-label="Copy Oracle code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> customer_id <span class="k">FROM</span> subscriptions
 <span class="k">MINUS</span>
 <span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders;</code></pre></figure>
-<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- Keeps duplicates: each subscription row whose customer has no order</span>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- Keeps duplicates: an id that appears m times in subscriptions and n times</span>
+<span class="c">-- in orders comes back max(m - n, 0) times</span>
 <span class="k">SELECT</span> customer_id <span class="k">FROM</span> subscriptions
 <span class="k">EXCEPT</span> <span class="k">ALL</span>
 <span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders;</code></pre></figure>

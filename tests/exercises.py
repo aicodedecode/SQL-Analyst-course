@@ -35,7 +35,10 @@ def main():
                 continue
             n_pages += 1
             log.clear()
-            figs = page.locator(".sql-run")
+            exam = "/exam/" in url
+            # model answers (interview) live in collapsed <details>; open them so their examples can run
+            page.evaluate("() => document.querySelectorAll('details').forEach(d => { d.open = true; })")
+            figs = page.locator(".sql-run:not(.ex)") if exam else page.locator(".sql-run")
             for i in range(figs.count()):
                 fig = figs.nth(i)
                 fig.locator("[data-act=run]").click()
@@ -47,7 +50,6 @@ def main():
                 if has_err != expect_err:
                     txt = fig.locator(".ed-out").inner_text()[:200]
                     problems.append(f"{url} example {i + 1}: {'expected an error' if expect_err else 'error'}: {txt}")
-            exam = "/exam/" in url
             exs = page.locator(".ex")
             if exam:
                 res = page.evaluate("""async () => {

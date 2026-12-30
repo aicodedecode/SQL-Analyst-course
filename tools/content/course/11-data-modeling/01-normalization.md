@@ -180,7 +180,7 @@ Analytics mostly **reads** data, and reads are simpler with fewer joins. Reporti
 in a controlled way: product category is copied onto the product dimension, the date is broken into year, quarter
 and month columns, and so on. The [star schema lesson](03-star-schema.html) shows the standard compromise.
 
-| | Normalized (3NF) | Denormalized |
+| Aspect | Normalized (3NF) | Denormalized |
 |---|---|---|
 | Typical use | Source systems (orders app, HR system) | Reporting, BI models, extracts |
 | Each fact stored | Once | Possibly many times |

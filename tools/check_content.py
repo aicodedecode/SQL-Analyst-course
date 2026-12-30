@@ -42,6 +42,9 @@ def structure(rel, meta, md, blocks):
                 p.append(f"missing '{f}' in front matter")
         if not isinstance(meta.get("objectives"), list) or len(meta.get("objectives") or []) < 2:
             p.append("objectives must be a list of at least 2")
+        for k in ("objectives", "review"):
+            if any(not isinstance(o, str) for o in (meta.get(k) or [])):
+                p.append(f"{k} items must be plain strings (quote items containing ': ')")
         if n["check"] < 2:
             p.append(f"lessons need >= 2 check questions (has {n['check']})")
         if n["exercise"] < 1:

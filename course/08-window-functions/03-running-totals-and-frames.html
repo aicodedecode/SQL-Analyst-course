@@ -172,7 +172,7 @@ ORDER BY order_day, order_id;</textarea></div><div class="ed-bar"><button type="
 <p>Orders 6 and 7 were both placed on 12 January. With the default frame, order 6 already shows 7, because its peer
 order 7 is included. With <code>ROWS</code> and a unique ordering (<code>order_id</code> as tie-breaker), the count climbs one row at a
 time.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Trusting the default frame for a running total</span></p><code>SUM(amount) OVER (ORDER BY txn_date)</code> looks like a running total, but every transaction on the same date gets
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Trusting the default frame for a running total</span></p><p><code>SUM(amount) OVER (ORDER BY txn_date)</code> looks like a running total, but every transaction on the same date gets
 that date's end-of-day total, so a "running balance after each transaction" report is wrong on every busy day.
 For a row-by-row running total, order by something unique and write the frame:
 <code>SUM(amount) OVER (ORDER BY txn_date, txn_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)</code>.</p></aside>
@@ -186,8 +186,8 @@ knowing which one you are getting.</p>
   numeric or date <code>ORDER BY</code>) means "values within 6 of the current value", however many rows that is.</li>
 </ul>
 <p>You will use value-based <code>RANGE</code> for true 7-day windows in the moving averages lesson. A third frame type,
-<code>GROUPS</code>, counts groups of peers; it exists in SQLite and PostgreSQL but not in SQL Server or MySQL, so you will
-rarely meet it.</p>
+<code>GROUPS</code>, counts groups of peers; it exists in SQLite, PostgreSQL and Oracle 21c+ but not in SQL Server or MySQL,
+so you will rarely meet it.</p>
 <figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Cumulative share of 2025 revenue by category (Pareto style)</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Cumulative share of 2025 revenue by category (Pareto style)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> p.category,
        <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue,
        <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)))
@@ -219,8 +219,8 @@ ORDER BY revenue DESC;</textarea></div><div class="ed-bar"><button type="button"
 <p>Electronics and Home together bring in about 85% of 2025 revenue, and the cumulative percentage reaches 100 on
 the last row. The same shape answers "how many products make up 80% of
 revenue", which you will build in the analytics patterns module.</p>
-<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Frames in other databases</span></p><p>PostgreSQL, MySQL 8 and Oracle support <code>ROWS</code>, <code>RANGE</code> with numeric or interval offsets, and (PostgreSQL)
-<code>GROUPS</code>. SQL Server supports <code>ROWS</code> fully but allows <code>RANGE</code> only with <code>UNBOUNDED PRECEDING</code>, <code>CURRENT ROW</code> and
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Frames in other databases</span></p><p>PostgreSQL, MySQL 8 and Oracle support <code>ROWS</code> and <code>RANGE</code> with numeric or interval offsets; PostgreSQL and
+Oracle 21c+ also support <code>GROUPS</code>. SQL Server supports <code>ROWS</code> fully but allows <code>RANGE</code> only with <code>UNBOUNDED PRECEDING</code>, <code>CURRENT ROW</code> and
 <code>UNBOUNDED FOLLOWING</code>, not <code>RANGE BETWEEN 6 PRECEDING ...</code>. SQL Server also runs <code>ROWS</code> frames noticeably faster
 than the <code>RANGE</code> default, one more reason to write the frame explicitly.</p></aside>
 <figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> txn_id, txn_date, amount,

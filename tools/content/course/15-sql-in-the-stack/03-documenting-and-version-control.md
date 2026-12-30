@@ -5,7 +5,7 @@ job: Queries that feed dashboards and finance reports are code; analytics teams 
 objectives:
   - Document a query with a header (purpose, grain, sources, assumptions) and structure it with CTEs
   - Write data tests as SQL queries that return failing rows (unique, not null, accepted values, relationships)
-  - Explain the core dbt ideas: models, ref, sources, materializations and tests
+  - Explain the core dbt ideas (models, ref, sources, materializations and tests)
   - Keep SQL in Git with a README, small commits and reviews
 review: Treat SQL like code, with a header that states the grain, CTEs that read top to bottom, tests that return failing rows, and every change committed to Git and reviewed.
 ---

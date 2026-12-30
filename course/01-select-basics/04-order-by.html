@@ -128,7 +128,7 @@ LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn b
 <p>The second query lists the ten earliest hires (past or present) without showing their hire dates. One
 exception: with <code>SELECT DISTINCT</code>, PostgreSQL and SQL Server require every <code>ORDER BY</code> expression to appear in the
 select list, because a hidden column could have several values per distinct row.</p>
-<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Avoid ORDER BY 2</span></p><code>ORDER BY 2 DESC</code> sorts by the second column in the select list. It works in every major dialect and is handy while
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Avoid ORDER BY 2</span></p><p><code>ORDER BY 2 DESC</code> sorts by the second column in the select list. It works in every major dialect and is handy while
 exploring, but it silently changes meaning when someone adds or moves a column. Use names in saved queries.</p></aside>
 <h2 id="how-text-sorts">How text sorts</h2>
 <p>SQLite compares text by character code by default (the <code>BINARY</code> collation), so all uppercase letters sort before

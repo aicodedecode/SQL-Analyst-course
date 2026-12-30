@@ -189,7 +189,7 @@ ORDER BY order_date;</textarea></div><div class="ed-bar"><button type="button" c
 <p>Note the <code>WHERE customer_id IN (1, 4)</code> filter is safe here because it removes whole partitions. A filter on
 dates would remove earlier orders and change what <code>LAG</code> sees; to compare and then filter by date, compute <code>LAG</code> in a
 CTE and filter outside, as in the last practice exercise.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Assuming the previous row is the previous month</span></p><code>LAG</code> looks at the previous <strong>row</strong>, not the previous calendar period. The Kolkata store had no orders in
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Assuming the previous row is the previous month</span></p><p><code>LAG</code> looks at the previous <strong>row</strong>, not the previous calendar period. The Kolkata store had no orders in
 March 2025, so its monthly table jumps from February to April, and April's "month-over-month" change below is
 really a two-month change. Fill missing months with a date spine first (covered in the time analysis module), or
 check that the previous period is the one you expect.</p></aside>
@@ -226,8 +226,9 @@ ORDER BY month;</textarea></div><div class="ed-bar"><button type="button" class=
 <p>Showing <code>LAG(month)</code> next to the value is a cheap guard: any row where <code>compared_with</code> is not the previous month
 is a gap.</p>
 <aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">LAG and LEAD elsewhere</span></p><p>The syntax <code>LAG(expr, offset, default) OVER (...)</code> is identical in PostgreSQL, SQL Server 2012+, MySQL 8.0+,
-Oracle, BigQuery and Snowflake. Oracle, Snowflake, BigQuery and SQL Server 2022 also accept <code>IGNORE NULLS</code>
-(skip NULL values when looking back). MySQL and SQLite do not, and PostgreSQL long did not either, so check
+Oracle, BigQuery and Snowflake. Oracle, Snowflake, SQL Server 2022 and PostgreSQL 19 also accept <code>IGNORE NULLS</code>
+on <code>LAG</code> and <code>LEAD</code> (skip NULL values when looking back). BigQuery accepts it on <code>FIRST_VALUE</code>, <code>LAST_VALUE</code> and
+<code>NTH_VALUE</code> but not on <code>LAG</code> or <code>LEAD</code>; MySQL, SQLite and PostgreSQL 18 and earlier do not support it, so check
 your version's documentation before relying on it.</p></aside>
 <figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> employee_id, effective_date, salary,
        <span class="f">LAG</span>(salary, <span class="m">1</span>, salary) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date) <span class="k">AS</span> prev_salary

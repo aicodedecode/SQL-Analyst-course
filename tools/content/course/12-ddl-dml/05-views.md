@@ -192,7 +192,7 @@ REFRESH MATERIALIZED VIEW mv_monthly_revenue;   -- rerun the query, replace the 
 | PostgreSQL | `CREATE MATERIALIZED VIEW`, refreshed manually with `REFRESH MATERIALIZED VIEW` (`CONCURRENTLY` needs a unique index) |
 | SQL Server | indexed views: `WITH SCHEMABINDING` plus a unique clustered index; kept up to date automatically, with strict rules on what the query may contain |
 | MySQL, SQLite | none; build a summary table with `CREATE TABLE ... AS` and rebuild it on a schedule |
-| Snowflake, BigQuery | `CREATE MATERIALIZED VIEW`, maintained automatically, with limits on joins and functions |
+| Snowflake, BigQuery | `CREATE MATERIALIZED VIEW`, maintained automatically, with limits on the query (Snowflake allows no joins; BigQuery allows only some) |
 
 ## Practice
 

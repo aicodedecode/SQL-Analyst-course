@@ -80,7 +80,7 @@ FROM orders
 ORDER BY channel, store_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>Marketplace and Online appear once each with an empty <code>store_id</code>, and Store appears ten times, once per store. In
 one small result you have confirmed a rule from the schema: only Store orders have a store.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Expecting DISTINCT to apply to one column</span></p><code>SELECT DISTINCT city, first_name FROM customers</code> does <strong>not</strong> give one row per city. It gives one row per unique
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Expecting DISTINCT to apply to one column</span></p><p><code>SELECT DISTINCT city, first_name FROM customers</code> does <strong>not</strong> give one row per city. It gives one row per unique
 (city, first_name) pair, 387 rows. <code>DISTINCT</code> always looks at every selected column together, and writing
 <code>DISTINCT(city), first_name</code> changes nothing: the parentheses just wrap <code>city</code> as an ordinary expression. If you want
 one row per city with some value from each, you need <code>GROUP BY</code> (module 4).</p></aside>

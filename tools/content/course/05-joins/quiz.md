@@ -132,7 +132,8 @@ Your team uses MySQL and needs every row from `a` and from `b`, matched where po
 - [x] `a LEFT JOIN b`, then `UNION ALL` the rows of `a RIGHT JOIN b` where `a.id IS NULL`
 - [ ] `SELECT ... FROM a CROSS JOIN b`
 > MySQL has no FULL OUTER JOIN. The left join supplies all of `a`; the filtered right join adds only the `b` rows
-> without a match. Plain UNION would also remove genuinely duplicated rows.
+> without a match. The second option never adds the unmatched `b` rows (its second half is an inner join), and
+> plain `UNION` would also remove genuinely duplicated rows.
 ```
 
 ```check

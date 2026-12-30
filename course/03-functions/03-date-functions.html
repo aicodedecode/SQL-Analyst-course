@@ -164,7 +164,7 @@ WHERE strftime(&#x27;%w&#x27;, order_date) = &#x27;0&#x27;
   AND order_date &gt;= &#x27;2025-12-01&#x27;
   AND order_date &lt;  &#x27;2026-01-01&#x27;
 LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Comparing strftime() output with a number</span></p><code>strftime()</code> always returns <strong>text</strong>. In SQLite, the text <code>'2025'</code> is not equal to the number <code>2025</code>, so
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Comparing strftime() output with a number</span></p><p><code>strftime()</code> always returns <strong>text</strong>. In SQLite, the text <code>'2025'</code> is not equal to the number <code>2025</code>, so
 <code>WHERE strftime('%Y', order_date) = 2025</code> returns zero rows, without an error. Compare with a quoted value
 (<code>= '2025'</code>), or convert with <code>CAST(strftime('%Y', order_date) AS INTEGER)</code>. Even better, filter years with a
 range on the raw column (<code>order_date &gt;= '2025-01-01' AND order_date &lt; '2026-01-01'</code>), which can use an index.</p></aside>
@@ -272,7 +272,7 @@ first, so both sides are whole days.</p>
 FROM employees
 WHERE termination_date IS NULL
 LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
-<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">'now' is not reproducible</span></p><code>date('now')</code> returns today's date in UTC (<code>date('now', 'localtime')</code> for local time). It is handy for live
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">'now' is not reproducible</span></p><p><code>date('now')</code> returns today's date in UTC (<code>date('now', 'localtime')</code> for local time). It is handy for live
 dashboards, but a query that uses it gives a different answer tomorrow, and Brightcart's data stops at
 31 December 2025. In analysis you will share, use a fixed as-of date.</p></aside>
 <h2 id="other-databases">Other databases</h2>
@@ -346,7 +346,7 @@ dashboards, but a query that uses it gives a different answer tomorrow, and Brig
 <code>DATEDIFF(month, '2025-01-31', '2025-02-01')</code> is 1 and <code>DATEDIFF(year, '2025-12-31', '2026-01-01')</code> is 1. MySQL's
 <code>DATEDIFF(end, start)</code> takes the <strong>later date first</strong> and only counts days. Weekday numbers differ too: SQLite
 and PostgreSQL use 0 for Sunday, MySQL's <code>DAYOFWEEK</code> uses 1 for Sunday, and SQL Server's <code>DATEPART(weekday, d)</code>
-depends on the server's <code>DATEFIRST</code> setting. Check the documentation before you trust a weekday number.</p></aside>
+depends on the session's <code>DATEFIRST</code> setting. Check the documentation before you trust a weekday number.</p></aside>
 <h2 id="practice">Practice</h2>
 <section class="ex" id="ex-1" data-ex="03-functions/03-date-functions#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Sunday orders in December 2025</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>order_id</code> and <code>order_date</code> of every order placed on a <strong>Sunday</strong> in <strong>December 2025</strong>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Sunday orders in December 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, order_date
 <span class="k">FROM</span> orders

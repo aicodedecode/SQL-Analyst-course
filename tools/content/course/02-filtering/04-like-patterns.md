@@ -159,13 +159,15 @@ experiment without changing the database. You will learn `WITH` properly in
 [Common table expressions](../06-subqueries-ctes/04-ctes.html); for now, read it as "here is a table called
 `promo_codes`".
 
-In the pattern, `\_` now means "a literal underscore", so the result is `SAVE_10` and `FLAT_50%`. The same trick finds a literal
-percent sign: `code LIKE '%\%%' ESCAPE '\'` returns `100%OFF` and `FLAT_50%`.
+In the pattern, `\_` now means "a literal underscore", so the result is `SAVE_10` and
+`FLAT_50%`. The same trick finds a literal percent sign: `code LIKE '%\%%' ESCAPE '\'` returns `100%OFF` and `FLAT_50%`.
 
 > [!dialect] Default escape characters
 > SQLite and SQL Server have no default escape character, so you must write `ESCAPE`. PostgreSQL and MySQL treat
 > backslash as the default escape, so `LIKE '%\_%'` works there without the clause. SQL Server also accepts a
-> bracket class, `LIKE '%[_]%'`. Writing `ESCAPE '\'` explicitly works in all four.
+> bracket class, `LIKE '%[_]%'`. An explicit `ESCAPE` with a character that is not special in string
+> literals, such as `LIKE '%!_%' ESCAPE '!'`, works in all four. Avoid `ESCAPE '\'` in MySQL, where a backslash
+> also escapes characters inside the string literal itself, so you would need `ESCAPE '\\'`.
 
 ```tsql
 SELECT code FROM promo_codes WHERE code LIKE '%[_]%';

@@ -210,7 +210,7 @@ ORDER BY p.category, p.unit_price DESC;</textarea></div><div class="ed-bar"><but
 next to each row, which a stakeholder usually wants anyway. In
 <a href="../08-window-functions/01-over-and-partition.html">window functions</a> you will meet a third form,
 <code>AVG(unit_price) OVER (PARTITION BY category)</code>, which is often the clearest of all.</p>
-<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">When to keep the correlated form</span></p><code>EXISTS</code> and <code>NOT EXISTS</code> are correlated and are usually the best tool for existence checks; optimizers handle them
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">When to keep the correlated form</span></p><p><code>EXISTS</code> and <code>NOT EXISTS</code> are correlated and are usually the best tool for existence checks; optimizers handle them
 well. Rewrite correlated <strong>scalar</strong> subqueries (in <code>SELECT</code> or compared with <code>&gt;</code>) when the outer table is large or
 when you need several values from the same lookup: three correlated subqueries against <code>orders</code> mean three lookups
 per row, while one derived table can return all three columns.</p>

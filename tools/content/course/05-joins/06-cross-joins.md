@@ -130,8 +130,8 @@ FROM stores s, departments d;
 
 > [!dialect] CROSS JOIN syntax
 > `CROSS JOIN` and the comma form `FROM a, b` are standard and work in PostgreSQL, SQL Server, MySQL, Oracle and
-> SQLite. MySQL also accepts `CROSS JOIN ... ON` and treats it as an inner join; other databases reject `ON` after
-> `CROSS JOIN`. SQLite treats `CROSS JOIN` as a hint and never reorders its tables, which you can use to steer the
+> SQLite. MySQL and SQLite also accept `CROSS JOIN ... ON` and treat it as an inner join; PostgreSQL, SQL Server
+> and Oracle reject `ON` after `CROSS JOIN`. Do not rely on it. SQLite treats `CROSS JOIN` as a hint and never reorders its tables, which you can use to steer the
 > query planner. SQL Server's `CROSS APPLY` is a different feature (a lateral join), not a Cartesian product.
 > PostgreSQL can generate a calendar directly with `generate_series`:
 

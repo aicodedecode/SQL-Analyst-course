@@ -4,7 +4,7 @@ minutes: 30
 job: When a report that took two seconds last month now takes two minutes, knowing what the engine actually does (scan, seek, join, sort) tells you where to look first.
 objectives:
   - Distinguish the logical order of a query's clauses from the physical plan the engine runs
-  - Describe the steps from SQL text to result: parse, optimize, execute
+  - Describe the steps from SQL text to result (parse, optimize, execute)
   - Name the main physical operations (scan, index search, nested loop, hash and merge joins, sort, aggregate)
   - Explain why table statistics matter to the optimizer
 review: SQL says what you want, not how to get it; the optimizer chooses a physical plan (scans, index searches, join methods, sorts) using statistics, and that plan decides the speed.

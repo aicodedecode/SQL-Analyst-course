@@ -94,10 +94,10 @@ In SQLite, what does `SELECT 1 UNION SELECT 2 INTERSECT SELECT 3;` return, and w
 ```check
 You add a total row to a regional revenue report with UNION ALL. How do you make sure it is always the last row?
 - [ ] Write the total branch last; UNION ALL preserves branch order
-- [ ] `ORDER BY revenue`
+- [ ] `ORDER BY revenue DESC`
 - [x] Add a sort key column (1 for regions, 2 for the total), wrap the stack in a subquery, and `ORDER BY sort_key, revenue DESC`
 - [ ] Use UNION instead of UNION ALL
-> Without ORDER BY, row order is not guaranteed, and sorting by revenue puts the total (the largest value) at one end depending on direction. A sort key states the intended order; the wrapper lets you sort by it without displaying it.
+> Without ORDER BY, row order is not guaranteed, and sorting by revenue descending puts the total (the largest value) first. A sort key states the intended order; the wrapper lets you sort by it without displaying it.
 ```
 
 ```check

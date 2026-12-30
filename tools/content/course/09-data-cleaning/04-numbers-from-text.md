@@ -150,8 +150,8 @@ SELECT deal_value,
        CASE
          WHEN LOWER(deal_value) LIKE '%k'
            THEN TRY_CAST(REPLACE(LOWER(deal_value), 'k', '') AS int) * 1000
-         ELSE TRY_CAST(REPLACE(REPLACE(deal_value, N'₹', ''), ',', '') AS int)
-       END AS deal_value_inr
+         ELSE TRY_CAST(NULLIF(REPLACE(REPLACE(TRIM(deal_value), N'₹', ''), ',', ''), '') AS int)
+       END AS deal_value_inr  -- NULLIF matters: SQL Server casts '' to 0
 FROM raw_leads;
 ```
 

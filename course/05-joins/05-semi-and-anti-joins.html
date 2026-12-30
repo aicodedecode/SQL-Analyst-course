@@ -206,7 +206,7 @@ condition can never be true and every row is filtered out. Three-valued logic, f
    WHERE customer_id NOT IN (SELECT referred_by FROM customers
                              WHERE referred_by IS NOT NULL)) AS via_filtered_not_in;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>Both return 498.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">NOT IN against a nullable column</span></p><code>NOT IN (subquery)</code> returns no rows at all if the subquery produces even one NULL, and gives no error or warning.
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">NOT IN against a nullable column</span></p><p><code>NOT IN (subquery)</code> returns no rows at all if the subquery produces even one NULL, and gives no error or warning.
 Default to <code>NOT EXISTS</code> for anti joins. If you use <code>NOT IN</code>, make sure the subquery column is declared
 <code>NOT NULL</code> or add <code>WHERE col IS NOT NULL</code> inside it.</p>
 <p>[!dialect] Semi and anti joins across databases

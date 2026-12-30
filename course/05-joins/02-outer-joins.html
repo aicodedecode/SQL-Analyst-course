@@ -175,7 +175,7 @@ a <code>LEFT JOIN</code> label.</p>
 </tr>
 </tbody>
 </table></div>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Counting</span></p><code>*</code> and filtering in WHERE together
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Counting</span></p><p><code>*</code> and filtering in WHERE together
 "Leavers per department, including departments with none" fails twice if you write
 <code>COUNT(*) ... WHERE e.termination_date IS NOT NULL</code>: the <code>WHERE</code> drops departments with no leavers, and even
 with the filter moved to <code>ON</code>, <code>COUNT(*)</code> reports 1 instead of 0 for them. Put the filter in <code>ON</code> and count

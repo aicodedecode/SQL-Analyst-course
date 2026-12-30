@@ -201,7 +201,12 @@ def main():
         page.goto(L, wait_until="networkidle")
         if page.locator(".btn-copy").count():
             page.locator(".btn-copy").first.click()
-            ok("copy button confirms", page.locator(".btn-copy").first.inner_text() == "Copied")
+            try:
+                page.wait_for_function("() => document.querySelector('.btn-copy').textContent.trim() === 'Copied'", timeout=3000)
+                copied = True
+            except Exception:
+                copied = False
+            ok("copy button confirms", copied)
 
         # mobile menu + lesson nav collapsed
         m = b.new_context(viewport={"width": 390, "height": 844})
@@ -230,6 +235,8 @@ def main():
         ok("404 page styled (CSS loaded)", page.evaluate("getComputedStyle(document.body).fontFamily").find("Source Sans") >= 0)
         b.close()
 
+    # the deliberate 404 navigation logs one expected resource error
+    errors[:] = [e for e in errors if not ("no-such-page.html" in e and "status of 404" in e)]
     failed = [r for r in results if not r[1]]
     for name, good, detail in results:
         print(("PASS " if good else "FAIL ") + name + (f"  [{detail}]" if detail and not good else ""))

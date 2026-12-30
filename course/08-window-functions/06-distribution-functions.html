@@ -84,7 +84,7 @@ other products are cheaper. <code>CUME_DIST</code> is 5 / 9 = 0.556, because fiv
 same value in both functions. In words: <code>PERCENT_RANK</code> is "share of the others below me", <code>CUME_DIST</code> is "share of
 everyone at or below me".</p>
 <p><code>CUME_DIST</code> is the natural tool for "top 10%": rows with <code>CUME_DIST() OVER (ORDER BY spend) &gt; 0.9</code> are the
-customers whose spend is above that of at least 90% of all customers. As always, filter on it in an outer query.</p>
+customers for whom more than 90% of all customers (themselves included) spend the same or less. As always, filter on it in an outer query.</p>
 <h2 id="first_value-a-value-from-the-first-row-of-the-window">FIRST_VALUE: a value from the first row of the window</h2>
 <p><code>FIRST_VALUE(expr)</code> returns <code>expr</code> from the first row of the frame. With <code>ORDER BY salary DESC</code>, that is the top
 earner in the partition, available on every row.</p>
@@ -127,7 +127,7 @@ ORDER BY salary DESC;</textarea></div><div class="ed-bar"><button type="button" 
 <p><code>last_value_default</code> simply repeats each row's own salary. With an <code>ORDER BY</code> and no frame, the frame is <code>RANGE
 BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> (from the running totals lesson), so the last row of the frame is the
 current row (or its last tied peer). <code>FIRST_VALUE</code> works by accident because the frame always starts at the top.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">LAST_VALUE without a full frame</span></p><code>LAST_VALUE(x) OVER (ORDER BY y)</code> returns the current row's value, not the partition's last value. Write
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">LAST_VALUE without a full frame</span></p><p><code>LAST_VALUE(x) OVER (ORDER BY y)</code> returns the current row's value, not the partition's last value. Write
 <code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code>, or flip the sort and use <code>FIRST_VALUE</code>:
 <code>FIRST_VALUE(x) OVER (ORDER BY y DESC)</code> gives the same answer with no frame to forget.</p></aside>
 <h2 id="nth_value-the-value-in-position-n">NTH_VALUE: the value in position n</h2>
@@ -193,7 +193,7 @@ the two middle values when the count is even; <code>PERCENTILE_DISC(0.5)</code> 
        <span class="f">PERCENTILE_CONT</span>(salary, <span class="m">0.5</span>) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id) <span class="k">AS</span> median_salary
 <span class="k">FROM</span> employees
 <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;</code></pre></figure>
-<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Who supports what</span></p><code>PERCENT_RANK</code>, <code>CUME_DIST</code>, <code>FIRST_VALUE</code> and <code>LAST_VALUE</code> work in PostgreSQL, SQL Server 2012+, MySQL 8,
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Who supports what</span></p><p><code>PERCENT_RANK</code>, <code>CUME_DIST</code>, <code>FIRST_VALUE</code> and <code>LAST_VALUE</code> work in PostgreSQL, SQL Server 2012+, MySQL 8,
 Oracle, BigQuery and Snowflake. <code>NTH_VALUE</code> exists in PostgreSQL, MySQL 8, Oracle, BigQuery, Snowflake and
 SQLite, but not in SQL Server. The <code>WINDOW</code> clause is supported by PostgreSQL, MySQL 8, SQLite and SQL Server 2022,
 but not by older SQL Server versions. MySQL has no <code>PERCENTILE_CONT</code>; you compute a median there with
@@ -254,7 +254,7 @@ dist <span class="k">AS</span> (
 <span class="k">SELECT</span> customer_id, <span class="f">ROUND</span>(lifetime_spend, <span class="m">2</span>) <span class="k">AS</span> lifetime_spend
 <span class="k">FROM</span> dist
 <span class="k">WHERE</span> cd &gt; <span class="m">0.9</span>
-<span class="k">ORDER</span> <span class="k">BY</span> lifetime_spend <span class="k">DESC</span>, customer_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>CUME_DIST is the share of customers spending the same or less. Above 0.9 means at least 90% of customers spend no
+<span class="k">ORDER</span> <span class="k">BY</span> lifetime_spend <span class="k">DESC</span>, customer_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>CUME_DIST is the share of customers spending the same or less. Above 0.9 means more than 90% of customers spend no
 more than this one. The filter needs its own step because WHERE cannot see window results.</p></details><template class="sol-src">WITH spend AS (
   SELECT o.customer_id,
          SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS lifetime_spend

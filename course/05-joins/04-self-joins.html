@@ -83,7 +83,7 @@ LEFT JOIN employees m
 ORDER BY e.employee_id
 LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>All 220 employees now appear, the CEO with <code>(no manager)</code>.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Reversing the join direction</span></p><code>ON e.employee_id = m.manager_id</code> is also valid SQL, but it flips the roles: now <code>m</code> is the <em>report</em> and <code>e</code> the
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Reversing the join direction</span></p><p><code>ON e.employee_id = m.manager_id</code> is also valid SQL, but it flips the roles: now <code>m</code> is the <em>report</em> and <code>e</code> the
 manager, so you get one row per direct report under each person's name. Say the sentence out loud: "the
 employee's <code>manager_id</code> equals the manager's <code>employee_id</code>", and write exactly that.</p></aside>
 <h2 id="counting-direct-reports">Counting direct reports</h2>

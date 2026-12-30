@@ -62,7 +62,7 @@ FROM orders
 LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>This is perfect for peeking at a table's columns, which is how this course has used <code>LIMIT</code> so far. It is wrong for
 any question with "top", "first", "latest" or "biggest" in it.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">"Top 10" without ORDER BY</span></p><code>SELECT * FROM orders LIMIT 10</code> is not "the 10 latest orders". It is ten rows the database found convenient. On
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">"Top 10" without ORDER BY</span></p><p><code>SELECT * FROM orders LIMIT 10</code> is not "the 10 latest orders". It is ten rows the database found convenient. On
 a small SQLite table they may happen to be the oldest; on a cloud warehouse they can be different on every run.
 Every "top N" query needs <code>ORDER BY</code> on the measure, plus a tie-breaker.</p></aside>
 <h2 id="ties-at-the-cut-off">Ties at the cut-off</h2>

@@ -61,7 +61,7 @@ FROM customers;
 the old value would need updating. That is why most systems use surrogate keys for joins and keep natural keys as
 ordinary columns, often with a `UNIQUE` constraint.
 
-| | Natural key | Surrogate key |
+| Aspect | Natural key | Surrogate key |
 |---|---|---|
 | Example | email, SKU, PAN | `customer_id` 1, 2, 3 |
 | Meaning | Business meaning | None |

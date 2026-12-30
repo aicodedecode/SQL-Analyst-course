@@ -10,8 +10,8 @@ review: SQLite stores each value with its own type and CAST never fails (bad tex
 ---
 
 Sales ops sends a question about the `raw_leads` export: "What are our ten biggest deals?" You sort by `deal_value`
-descending and the top result is 98000, while a 456000 deal sits much lower down. The column holds text, and
-text sorts character by character. Before you can compare, add or round values, they have to be the right type.
+descending and the first rows are values like `₹92,000`; among the plain numbers, 98000 ranks above a 456000 deal.
+The column holds text, and text sorts character by character. Before you can compare, add or round values, they have to be the right type.
 This lesson covers how SQLite thinks about types, how to convert with `CAST`, and why the same query can behave
 differently in a stricter database.
 

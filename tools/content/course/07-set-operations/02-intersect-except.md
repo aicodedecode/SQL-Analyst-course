@@ -145,7 +145,7 @@ list B", `EXCEPT` states it most directly and handles NULLs correctly.
 
 In standard SQL, PostgreSQL, SQL Server and MySQL, `INTERSECT` binds more tightly than `UNION` and `EXCEPT`, the way
 multiplication binds more tightly than addition. **SQLite evaluates all set operators left to right with equal
-precedence.** The same text can give different answers:
+precedence**, and so does Oracle. The same text can give different answers:
 
 ```sql SQLite reads this as (1 UNION 2) INTERSECT 3
 SELECT 1 AS x
@@ -156,13 +156,14 @@ SELECT 3;
 ```
 
 SQLite returns no rows. PostgreSQL reads it as `1 UNION (2 INTERSECT 3)` and returns 1. When you mix operators,
-make the grouping explicit. Other databases accept parentheses around branches; SQLite does not, so use a subquery,
-which works everywhere:
+make the grouping explicit. Other databases accept parentheses around branches; SQLite does not, so use aliased
+subqueries, which also work in PostgreSQL, SQL Server and MySQL (Oracle additionally needs `FROM dual` on constant
+SELECTs before version 23ai and no `AS` before a table alias):
 
-```sql Explicit grouping that works in every database
-SELECT x FROM (SELECT 1 AS x)
+```sql Explicit grouping with subqueries
+SELECT x FROM (SELECT 1 AS x) AS a
 UNION
-SELECT * FROM (SELECT 2 INTERSECT SELECT 3);
+SELECT x FROM (SELECT 2 AS x INTERSECT SELECT 3) AS b;
 ```
 
 ## Dialect notes
@@ -180,7 +181,8 @@ SELECT customer_id FROM orders;
 ```
 
 ```postgres
--- Keeps duplicates: each subscription row whose customer has no order
+-- Keeps duplicates: an id that appears m times in subscriptions and n times
+-- in orders comes back max(m - n, 0) times
 SELECT customer_id FROM subscriptions
 EXCEPT ALL
 SELECT customer_id FROM orders;

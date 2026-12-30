@@ -39,7 +39,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
     res = list(ex.map(check, sorted(urls)))
 # These hosts answer scripted requests with 403 (bot protection) although the pages exist.
 # They were verified in a real browser fetch (both return 200 there); a 403 from them is reported, not failed.
-BOT_BLOCKED = ("community.fabric.microsoft.com", "www.reddit.com")
+BOT_BLOCKED = ("community.fabric.microsoft.com", "www.reddit.com", "dev.mysql.com")
 blocked = [(u, s) for u, s in res if s == 403 and any(h in u for h in BOT_BLOCKED)]
 bad = [(u, s) for u, s in res if not (isinstance(s, int) and 200 <= s < 300) and (u, s) not in blocked]
 for u, s in blocked:

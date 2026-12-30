@@ -43,7 +43,7 @@ reliable structure is: <strong>clarify</strong> the question and the metric defi
 query aimed at the wrong question.</p>
 <p>The queries below run on the Brightcart database. Revenue is <code>quantity * unit_price * (1 - discount)</code> and excludes
 cancelled orders unless stated otherwise.</p>
-<article class="iq"><h3 id="revenue-dropped-20-last-week-how-do-you-investigate-with-sql">Revenue dropped 20% last week. How do you investigate with SQL?</h3><details class="iq-a"><summary>Show model answer</summary>
+<article class="iq"><h2 id="revenue-dropped-20-last-week-how-do-you-investigate-with-sql">Revenue dropped 20% last week. How do you investigate with SQL?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> Which revenue (gross, net of returns, booked or shipped), compared with what (the previous week, the
 same week last year), and from which dashboard? Is the drop real or a data problem? Check first whether the latest
 data is complete: a pipeline that loaded only part of the week looks exactly like a revenue drop.</p>
@@ -96,7 +96,7 @@ ORDER BY ABS(SUM(CASE WHEN period = &#x27;current&#x27; THEN revenue ELSE -reven
 forgetting that cancellations and returns arrive later, so recent weeks look different after a few days; and
 reporting percentage changes on tiny slices. Finish with a sentence: "80% of the drop came from Marketplace orders
 in the South, starting Tuesday."</p>
-</details></article><article class="iq"><h3 id="how-would-you-define-and-compute-an-active-user">How would you define and compute an active user?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="how-would-you-define-and-compute-an-active-user">How would you define and compute an active user?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> Active doing what? Opening the app, viewing a product, placing an order? Over what window: day (DAU),
 week (WAU) or 28/30 days (MAU)? Logged-in customers only, or anonymous visitors too? The definition should match the
 behavior the business values; "opened the app" is easy to inflate, "placed an order" is strict.</p>
@@ -141,7 +141,7 @@ GROUP BY m.month, m.mau
 ORDER BY m.month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p><strong>Pitfalls.</strong> Summing DAU over a month and calling it MAU (it counts the same person many times); calendar months of
 different lengths (28-day windows compare more fairly); and counting bots, test accounts or employees.</p>
-</details></article><article class="iq"><h3 id="your-numbers-dont-match-the-finance-dashboard-what-do-you-do">Your numbers don't match the finance dashboard. What do you do?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="your-numbers-dont-match-the-finance-dashboard-what-do-you-do">Your numbers don't match the finance dashboard. What do you do?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> Get the exact finance number, its period, and its definition: gross or net, before or after returns and
 discounts, tax included, which currency, booked by order date or recognized by ship or delivery date, and which time
 zone defines a day.</p>
@@ -180,7 +180,7 @@ explain the remaining gap, such as returns refunded later or revenue booked on a
 <p><strong>Pitfalls.</strong> "Fixing" your query until the totals match without understanding why; matching totals that still hide
 offsetting errors (check by month and by category, not only the grand total); and not documenting the agreed
 definition, which guarantees the same argument next quarter.</p>
-</details></article><article class="iq"><h3 id="how-would-you-compute-conversion-rate-for-the-website-funnel">How would you compute conversion rate for the website funnel?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="how-would-you-compute-conversion-rate-for-the-website-funnel">How would you compute conversion rate for the website funnel?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> Conversion of what unit (visitor, session, logged-in customer) from which step to which, within what
 time window? "Purchases divided by visits" and "purchasing visitors divided by visitors" are different numbers.</p>
 <p><strong>Approach.</strong> Pick the unit, count units that reached each step, and divide. Report step-to-step rates as well as the
@@ -208,7 +208,7 @@ ORDER BY conversion_pct DESC;</textarea></div><div class="ed-bar"><button type="
 require each step to follow the previous one in time. Counting events instead of distinct visitors inflates rates
 when people repeat a step. A visitor who switches devices is split between rows, so device totals do not add up to
 the overall count.</p>
-</details></article><article class="iq"><h3 id="how-would-you-read-out-an-ab-test-with-sql">How would you read out an A/B test with SQL?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="how-would-you-read-out-an-ab-test-with-sql">How would you read out an A/B test with SQL?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> What is the primary metric (conversion, revenue per visitor), the unit of randomization (visitor or
 customer), the planned sample size and duration, and the guardrail metrics (refunds, page load time)? Has the test
 run its full planned duration?</p>
@@ -260,7 +260,7 @@ GROUP BY variant;</textarea></div><div class="ed-bar"><button type="button" clas
 a unit different from the randomization unit; including visitors exposed before the test started; and reading many
 segments until one looks significant. A real readout states the lift with its confidence interval, not only a
 p-value.</p>
-</details></article><article class="iq"><h3 id="how-would-you-validate-a-new-table-or-pipeline-before-trusting-it">How would you validate a new table or pipeline before trusting it?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="how-would-you-validate-a-new-table-or-pipeline-before-trusting-it">How would you validate a new table or pipeline before trusting it?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> What should the table contain (its grain and key), where does it come from, and which numbers must it
 reconcile with?</p>
 <p><strong>Approach.</strong> Run a standard set of checks: row counts against the source; uniqueness of the declared key; NULLs in
@@ -297,7 +297,7 @@ SELECT &#x27;unknown status&#x27;, COUNT(*) FROM orders
 WHERE status NOT IN (&#x27;Delivered&#x27;, &#x27;Shipped&#x27;, &#x27;Processing&#x27;, &#x27;Cancelled&#x27;, &#x27;Returned&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p><strong>Pitfalls.</strong> Checking only that the pipeline ran, not that the data is right; testing once at launch and never
 again (schedule these checks); and checks with no owner or threshold, which get ignored.</p>
-</details></article><article class="iq"><h3 id="how-would-you-define-and-compute-monthly-churn-for-a-subscription-product">How would you define and compute monthly churn for a subscription product?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="how-would-you-define-and-compute-monthly-churn-for-a-subscription-product">How would you define and compute monthly churn for a subscription product?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> Customer churn (members lost) or revenue churn (MRR lost)? Does a cancel-and-resubscribe within days
 count? Is churn measured against members at the start of the month?</p>
 <p><strong>Approach.</strong> Monthly customer churn = subscriptions cancelled during the month / subscriptions active at the start
@@ -331,7 +331,7 @@ ORDER BY m;</textarea></div><div class="ed-bar"><button type="button" class="btn
 <p><strong>Pitfalls.</strong> Dividing by members at the end of the month (shrinks the base and overstates churn); using today's
 <code>status</code> column for past months; and averaging monthly rates when you need an annual figure (annual retention is the
 product of monthly retention rates, not twelve times the churn rate).</p>
-</details></article><article class="iq"><h3 id="average-order-value-went-up-but-revenue-went-down-how-is-that-possible">Average order value went up, but revenue went down. How is that possible?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="average-order-value-went-up-but-revenue-went-down-how-is-that-possible">Average order value went up, but revenue went down. How is that possible?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> Over which periods, and is the AOV calculated per order including cancellations?</p>
 <p><strong>Approach.</strong> Revenue = orders × AOV, so revenue falls when the order count falls faster than AOV rises. Common
 causes: losing many small orders (a free-delivery threshold was raised, a cheap category went out of stock), or a mix
@@ -361,7 +361,7 @@ orders nearly doubled. The same decomposition explains both directions.</p>
 <p><strong>Pitfalls.</strong> <code>AVG(line_revenue)</code> is the average line value, not the average order value; compute total revenue
 divided by distinct orders. Also watch Simpson's paradox: AOV can rise in every segment while the overall AOV falls,
 purely from the mix changing.</p>
-</details></article><article class="iq"><h3 id="how-do-you-find-and-remove-duplicate-records-safely">How do you find and remove duplicate records safely?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="how-do-you-find-and-remove-duplicate-records-safely">How do you find and remove duplicate records safely?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> What makes two rows the same entity: an identical row, the same business key (email, order number), or
 fuzzy matches (name variants)? Which copy should survive: newest, most complete, first created?</p>
 <p><strong>Approach.</strong> Normalize the key (trim, lower-case, standardize formats), count duplicates per key to size the
@@ -397,7 +397,7 @@ lead_id FROM ranked WHERE rn &gt; 1)</code>, run inside a transaction after chec
 <p><strong>Pitfalls.</strong> <code>SELECT DISTINCT *</code> misses duplicates that differ in case, spacing or a timestamp; rows with a NULL key
 are not duplicates of each other; and "latest" needs a reliable date, which in messy exports often has to be parsed
 first.</p>
-</details></article><article class="iq"><h3 id="a-stakeholder-asks-for-our-top-customers-what-do-you-clarify-and-how-do-you-answer">A stakeholder asks for "our top customers". What do you clarify, and how do you answer?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="a-stakeholder-asks-for-our-top-customers-what-do-you-clarify-and-how-do-you-answer">A stakeholder asks for "our top customers". What do you clarify, and how do you answer?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> Top by what: revenue, gross profit, order count, or recent activity? Over what period? Including
 cancelled and returned orders? Should B2B accounts be ranked with consumers? How many: top 10, or the customers who
 make up 80% of revenue? And what decision will the list drive (a loyalty offer, an account manager review)?</p>
@@ -438,7 +438,7 @@ ORDER BY revenue DESC
 LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p><strong>Pitfalls.</strong> One outlier account (a reseller, a test account) dominating the list; mixing currencies or tax bases;
 and a "lifetime" ranking that rewards customers who stopped buying years ago.</p>
-</details></article><article class="iq"><h3 id="how-would-you-measure-the-impact-of-a-discount-campaign-such-as-diwali10">How would you measure the impact of a discount campaign such as DIWALI10?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="how-would-you-measure-the-impact-of-a-discount-campaign-such-as-diwali10">How would you measure the impact of a discount campaign such as DIWALI10?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> What was the goal: more orders, new customers, higher basket size, clearing stock? What is the
 campaign period, and was there a holdout group that did not receive the code?</p>
 <p><strong>Approach.</strong> Without a holdout, compare the campaign period against a baseline (the same weeks last year, or the
@@ -471,7 +471,7 @@ GROUP BY group_name;</textarea></div><div class="ed-bar"><button type="button" c
 <p><strong>Pitfalls.</strong> Treating every coupon order as incremental; comparing code users with non-users as if they were random
 (people who hunt for codes behave differently); and ignoring the festival season itself, which lifts sales with or
 without a discount.</p>
-</details></article><article class="iq"><h3 id="a-query-that-used-to-run-in-seconds-now-times-out-what-do-you-do">A query that used to run in seconds now times out. What do you do?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="a-query-that-used-to-run-in-seconds-now-times-out-what-do-you-do">A query that used to run in seconds now times out. What do you do?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> What changed: data volume, the query, an index, the warehouse size, concurrent load? Does it time out
 every time or only at peak hours?</p>
 <p><strong>Approach.</strong> Read the execution plan and compare it with the old one if available. Typical culprits: a table grew
@@ -501,7 +501,7 @@ WHERE o.order_date &gt;= &#x27;2025-01-01&#x27;
 GROUP BY c.segment;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p><strong>Pitfalls.</strong> Adding indexes blindly (each one slows writes); "fixing" fan-out with <code>DISTINCT</code>, which hides the bug
 and adds a sort; and optimizing without checking that the faster version returns the same result.</p>
-</details></article><article class="iq"><h3 id="how-do-you-handle-time-zones-and-late-arriving-data-in-daily-reporting">How do you handle time zones and late-arriving data in daily reporting?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="how-do-you-handle-time-zones-and-late-arriving-data-in-daily-reporting">How do you handle time zones and late-arriving data in daily reporting?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> Which time zone defines the business day (IST for Brightcart, or the customer's local time for
 international orders)? How late can data arrive (returns weeks later, marketplace orders a day later)?</p>
 <p><strong>Approach.</strong> Store timestamps in UTC with the zone known, convert to the reporting zone in one place (a view or the
@@ -521,7 +521,7 @@ truncating to a day looks like this:</p>
 <p><strong>Pitfalls.</strong> Truncating to a day before converting the zone (orders between 00:00 and 05:30 IST land on the wrong
 day); hard-coding offsets that change with daylight saving for international markets; and freezing a daily snapshot
 that never picks up late returns.</p>
-</details></article><article class="iq"><h3 id="a-join-returned-many-more-rows-than-expected-how-do-you-diagnose-it">A join returned many more rows than expected. How do you diagnose it?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="a-join-returned-many-more-rows-than-expected-how-do-you-diagnose-it">A join returned many more rows than expected. How do you diagnose it?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> What is the grain of each input, and what grain should the output have?</p>
 <p><strong>Approach.</strong> More rows than expected almost always means the join key is not unique on the side you assumed it was:
 a many-to-many join, a dimension with duplicate keys, or a type 2 history table joined without a date condition.
@@ -541,7 +541,7 @@ FROM employees AS e
 JOIN salary_history AS s ON s.employee_id = e.employee_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p><strong>Pitfalls.</strong> Adding <code>DISTINCT</code> until the count looks right, which hides the cause and can still leave sums inflated;
 and checking only the row count, not the totals, after the fix.</p>
-</details></article><article class="iq"><h3 id="how-would-you-calculate-customer-lifetime-value-ltv">How would you calculate customer lifetime value (LTV)?</h3><details class="iq-a"><summary>Show model answer</summary>
+</details></article><article class="iq"><h2 id="how-would-you-calculate-customer-lifetime-value-ltv">How would you calculate customer lifetime value (LTV)?</h2><details class="iq-a"><summary>Show model answer</summary>
 <p><strong>Clarify.</strong> Historical LTV (what customers have spent so far) or predicted LTV (what they will spend)? Revenue or
 gross profit? Over what horizon (12 months, 36 months)? Per customer, or as an average per acquisition cohort?</p>
 <p><strong>Approach.</strong> A practical analyst answer: average cumulative gross profit per customer by acquisition cohort, at

@@ -66,7 +66,7 @@ FROM (SELECT first_name, last_name FROM customers
       SELECT first_name, last_name FROM employees) AS t;
 ```
 
-`UNION` returns far fewer rows than the 820 people in the two tables, because Brightcart has many repeated
+`UNION` returns 688 rows, 132 fewer than the 820 people in the two tables, because Brightcart has many repeated
 first-and-last-name pairs. A mailing list built that way silently loses people.
 
 > [!mistake] Using UNION when you mean "stack everything"

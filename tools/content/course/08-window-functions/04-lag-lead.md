@@ -159,10 +159,10 @@ is a gap.
 
 > [!dialect] LAG and LEAD elsewhere
 > The syntax `LAG(expr, offset, default) OVER (...)` is identical in PostgreSQL, SQL Server 2012+, MySQL 8.0+,
-> Oracle, BigQuery and Snowflake. Oracle, Snowflake and SQL Server 2022 also accept `IGNORE NULLS` on `LAG` and
-> `LEAD` (skip NULL values when looking back). BigQuery allows it only on `FIRST_VALUE`, `LAST_VALUE` and
-> `NTH_VALUE`; MySQL and SQLite do not support it, and PostgreSQL long did not either, so check your version's
-> documentation before relying on it.
+> Oracle, BigQuery and Snowflake. Oracle, Snowflake, SQL Server 2022 and PostgreSQL 19 also accept `IGNORE NULLS`
+> on `LAG` and `LEAD` (skip NULL values when looking back). BigQuery accepts it on `FIRST_VALUE`, `LAST_VALUE` and
+> `NTH_VALUE` but not on `LAG` or `LEAD`; MySQL, SQLite and PostgreSQL 18 and earlier do not support it, so check
+> your version's documentation before relying on it.
 
 ```tsql
 SELECT employee_id, effective_date, salary,

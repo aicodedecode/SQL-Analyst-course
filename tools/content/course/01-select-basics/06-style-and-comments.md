@@ -144,9 +144,10 @@ In standard SQL, single quotes mark **text values** and double quotes mark **ide
 
 > [!mistake] Using double quotes for text values
 > SQLite is forgiving: if `"Corporate"` does not match any column, it quietly treats it as the text `'Corporate'`,
-> so `WHERE segment = "Corporate"` appears to work. PostgreSQL and Snowflake reject it with "column Corporate does not
-> exist", and SQL Server does too under its default settings (MySQL accepts it unless the `ANSI_QUOTES` mode is on). Worse, in SQLite, if a column with that name exists, the
-> comparison silently uses the column instead. Always write text in single quotes.
+> so `WHERE segment = "Corporate"` appears to work. PostgreSQL rejects it (`column "Corporate" does not exist`),
+> Snowflake reports an invalid identifier, and SQL Server does too under its default settings. MySQL accepts it
+> unless the `ANSI_QUOTES` mode is on. Worse, in SQLite, if a column with that name exists, the comparison
+> silently uses the column instead. Always write text in single quotes.
 
 ```sql Text in single quotes works everywhere
 SELECT COUNT(*) AS corporate_customers

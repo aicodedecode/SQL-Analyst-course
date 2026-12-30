@@ -83,7 +83,7 @@ ORDER BY customer_id;</textarea></div><div class="ed-bar"><button type="button" 
 <p>Customer 2 has no email: <code>with_pipes</code> is NULL, while <code>with_concat</code> is <code>Aadhya &lt;&gt;</code>. Neither is automatically
 right; decide what the output should say and handle the NULL deliberately (you will use <code>COALESCE</code> for that in
 <a href="04-null-functions.html">COALESCE, NULLIF and friends</a>).</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">One NULL wipes out a concatenated value</span></p><code>first_name || ' ' || middle_name || ' ' || last_name</code> is NULL for everyone without a middle name. Use
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">One NULL wipes out a concatenated value</span></p><p><code>first_name || ' ' || middle_name || ' ' || last_name</code> is NULL for everyone without a middle name. Use
 <code>concat_ws(' ', first_name, middle_name, last_name)</code>, which skips the NULL, or wrap the nullable column in
 <code>COALESCE(middle_name, '')</code>.</p></aside>
 <h2 id="case-and-length-upper-lower-length">Case and length: UPPER, LOWER, LENGTH</h2>
@@ -185,7 +185,7 @@ WHERE phone &lt;&gt; &#x27;&#x27;
 LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p><code>(+91) 98451 49479</code> becomes <code>+919845149479</code> and <code>92795-85841</code> becomes <code>9279585841</code>. Each <code>REPLACE</code> handles one
 character; the innermost runs first. The <code>raw_leads</code> export gets a full cleanup in
-<a href="../09-data-cleaning/02-cleaning-text.html">Cleaning and standardising text</a>.</p>
+<a href="../09-data-cleaning/02-cleaning-text.html">Cleaning and standardizing text</a>.</p>
 <aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Use functions in WHERE too</span></p><p>Any function can appear in a filter: <code>WHERE LOWER(TRIM(city)) = 'bengaluru'</code> matches <code>' Bengaluru'</code>,
 <code>'BENGALURU'</code> and <code>'Bengaluru'</code> alike. On large tables, a function wrapped around a column can stop the database
 from using an index on it; <a href="../13-performance/03-sargable-queries.html">Writing index-friendly queries</a> covers

@@ -164,8 +164,8 @@ FROM stores s, departments d;</textarea></div><div class="ed-bar"><button type="
 join condition. Compare <code>COUNT(*)</code> after the join with the row count of the table at your intended grain.</p>
 <p>[!dialect] CROSS JOIN syntax
 <code>CROSS JOIN</code> and the comma form <code>FROM a, b</code> are standard and work in PostgreSQL, SQL Server, MySQL, Oracle and
-SQLite. MySQL also accepts <code>CROSS JOIN ... ON</code> and treats it as an inner join; other databases reject <code>ON</code> after
-<code>CROSS JOIN</code>. SQLite treats <code>CROSS JOIN</code> as a hint and never reorders its tables, which you can use to steer the
+SQLite. MySQL and SQLite also accept <code>CROSS JOIN ... ON</code> and treat it as an inner join; PostgreSQL, SQL Server
+and Oracle reject <code>ON</code> after <code>CROSS JOIN</code>. Do not rely on it. SQLite treats <code>CROSS JOIN</code> as a hint and never reorders its tables, which you can use to steer the
 query planner. SQL Server's <code>CROSS APPLY</code> is a different feature (a lateral join), not a Cartesian product.
 PostgreSQL can generate a calendar directly with <code>generate_series</code>:</p></aside>
 <figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> m::<span class="k">date</span> <span class="k">AS</span> month, s.store_name

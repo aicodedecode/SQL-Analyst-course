@@ -69,6 +69,14 @@
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/08-window-functions/06-distribution-functions.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/08-window-functions/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/08-window-functions/quiz.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/09-data-cleaning/01-profiling.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/09-data-cleaning/02-cleaning-text.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/09-data-cleaning/03-parsing-dates.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/09-data-cleaning/04-numbers-from-text.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/09-data-cleaning/05-deduplication.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/09-data-cleaning/06-data-quality-checks.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/09-data-cleaning/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/09-data-cleaning/quiz.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/10-time-analysis/01-date-spines.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/10-time-analysis/02-period-over-period.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/10-time-analysis/03-cohorts.html</loc><lastmod>2026-12-30</lastmod></url>
@@ -77,6 +85,13 @@
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/10-time-analysis/06-sessionization.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/10-time-analysis/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/10-time-analysis/quiz.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/11-data-modeling/01-normalization.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/11-data-modeling/02-keys-and-relationships.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/11-data-modeling/03-star-schema.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/11-data-modeling/04-grain.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/11-data-modeling/05-slowly-changing-dimensions.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/11-data-modeling/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/11-data-modeling/quiz.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/12-ddl-dml/01-create-table.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/12-ddl-dml/02-constraints.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/12-ddl-dml/03-insert-update-delete.html</loc><lastmod>2026-12-30</lastmod></url>
@@ -85,7 +100,29 @@
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/12-ddl-dml/06-indexes.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/12-ddl-dml/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/12-ddl-dml/quiz.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/13-performance/01-how-queries-run.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/13-performance/02-explain.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/13-performance/03-sargable-queries.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/13-performance/04-efficient-patterns.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/13-performance/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/13-performance/quiz.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/14-analytics-patterns/01-top-n-per-group.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/14-analytics-patterns/02-gaps-and-islands.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/14-analytics-patterns/03-pivot-unpivot.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/14-analytics-patterns/04-latest-record-dedup.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/14-analytics-patterns/05-share-and-growth.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/14-analytics-patterns/06-pareto-and-rfm.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/14-analytics-patterns/07-medians-and-percentiles.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/14-analytics-patterns/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/14-analytics-patterns/quiz.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/15-sql-in-the-stack/01-sql-for-power-bi.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/15-sql-in-the-stack/02-sql-and-python.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/15-sql-in-the-stack/03-documenting-and-version-control.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/15-sql-in-the-stack/04-take-home-and-interviews.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/15-sql-in-the-stack/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/15-sql-in-the-stack/quiz.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/course/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/exam/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/interview/01-concepts.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/interview/02-scenario.html</loc><lastmod>2026-12-30</lastmod></url>
@@ -94,9 +131,18 @@
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/interview/05-coding-hard.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/interview/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/playground.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/projects/01-retail-sales-performance.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/projects/02-ecommerce-funnel.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/projects/03-hr-attrition-pay-equity.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/projects/04-subscription-retention.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/projects/05-finance-budget-variance.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/projects/06-crm-data-cleaning.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/projects/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/reference/cheat-sheet.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/reference/datasets.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/reference/glossary.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/reference/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/reference/resources.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://aicodedecode.github.io/sql-analyst-course/reference/study-plan.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://aicodedecode.github.io/sql-analyst-course/search.html</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

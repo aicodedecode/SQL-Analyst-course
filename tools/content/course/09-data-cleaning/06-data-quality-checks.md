@@ -262,7 +262,7 @@ FROM returns
 WHERE refund_amount > 20000;
 --- explain
 The orphan branch returns nothing because every return points at a real order line. The refund branch is a range
-check; the eight large refunds it lists are all high-priced electronics, so a threshold like this is a prompt to
+check; the eight large refunds it lists are all on electronics lines, so a threshold like this is a prompt to
 review, not proof of an error.
 ```
 

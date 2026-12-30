@@ -169,10 +169,10 @@ An inner join to a table that hangs off the <strong>preserved</strong> side is s
 <code>customers c LEFT JOIN orders o ... JOIN ...</code>, joining a table on <code>c.customer_id</code> would not drop customers
 who lack orders, as long as every customer has a match in that table. The danger is only for tables linked to
 the optional side.</p></aside>
-<h2 id="joining-the-same-table-twice">Joining the same table twice</h2>
-<p>Sometimes a query needs one table in two roles. <code>stores</code> has a manager (an employee), and every employee belongs
-to a department. To show each store with its manager's name and the manager's department, join <code>employees</code> and
-then <code>departments</code>:</p>
+<h2 id="following-a-chain-of-lookups">Following a chain of lookups</h2>
+<p>A join path does not have to pass through order lines. <code>stores</code> has a manager (an employee), and every employee
+belongs to a department. To show each store with its manager's name and the manager's department, join <code>employees</code>
+and then <code>departments</code>:</p>
 <figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Store managers and their departments</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Store managers and their departments</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> s.store_name,
        e.first_name || <span class="s">&#x27; &#x27;</span> || e.last_name <span class="k">AS</span> manager,
        d.department_name
@@ -190,8 +190,8 @@ ORDER BY s.store_id;</textarea></div><div class="ed-bar"><button type="button" c
 <p>If a table appears twice in a query (for example, employees as staff and as managers), each copy needs its own
 alias. That is the subject of the next lesson, <a href="04-self-joins.html">Self joins and hierarchies</a>.</p>
 <aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Join syntax is the same everywhere</span></p><p>Chained <code>JOIN ... ON</code> works identically in PostgreSQL, SQL Server, MySQL and SQLite. Only string concatenation
-differs in the last example: <code>||</code> in PostgreSQL, SQLite and Oracle; <code>+</code> or <code>CONCAT()</code> in SQL Server;
-<code>CONCAT()</code> in MySQL (where <code>||</code> means logical OR by default).</p></aside>
+differs in the last example: <code>||</code> in PostgreSQL, SQLite and Oracle; <code>+</code> or <code>CONCAT()</code> in SQL Server (SQL Server
+2025 and Azure SQL Database also accept <code>||</code>); <code>CONCAT()</code> in MySQL (where <code>||</code> means logical OR by default).</p></aside>
 <figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> s.store_name,
        <span class="f">CONCAT</span>(e.first_name, <span class="s">&#x27; &#x27;</span>, e.last_name) <span class="k">AS</span> manager,
        d.department_name

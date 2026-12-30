@@ -3,8 +3,8 @@ title: Take-home tests and live SQL interviews
 minutes: 45
 job: Almost every data analyst hiring process includes a SQL screen, either live in a shared editor or as a take-home dataset; interviewers grade how you reason as much as whether the query runs.
 objectives:
-  - Use a repeatable method in SQL interviews: clarify, state assumptions, check the grain, build in steps, validate
-  - Find and handle the edge cases interviewers probe: NULLs, ties, duplicates, empty periods and division by zero
+  - Use a repeatable method in SQL interviews (clarify, state assumptions, check the grain, build in steps, validate)
+  - Find and handle the edge cases interviewers probe (NULLs, ties, duplicates, empty periods and division by zero)
   - Manage time in a live round and scope a take-home deliverable
   - Solve interview-style problems under realistic conditions
 review: Clarify the question and the grain before writing SQL, build the answer in small checked CTEs, say your assumptions and edge cases out loud, and validate the result before you call it done.

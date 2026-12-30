@@ -52,7 +52,7 @@ ORDER BY cohort_month;
 ```
 
 > [!mistake] Finding the "first" order after filtering the date range
-> `SELECT customer_id, MIN(order_date) FROM orders WHERE order_date >= '2025-01-01' GROUP BY customer_id` finds each
+> `SELECT customer_id, MIN(order_date) FROM orders WHERE status <> 'Cancelled' AND order_date >= '2025-01-01' GROUP BY customer_id` finds each
 > customer's first order **in 2025**, so every returning customer from 2023 and 2024 looks new. That query
 > finds 462 "new" customers in 2025; the true number is 211. Compute the first order over all history in a CTE,
 > then filter the cohorts.

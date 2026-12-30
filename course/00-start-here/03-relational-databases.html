@@ -101,7 +101,7 @@ WHERE customer_id = 452;</textarea></div><div class="ed-bar"><button type="butto
 <p>It is Priya Brown from Ahmedabad. Doing this lookup for many rows at once is exactly what a <strong>join</strong> does, which you
 will learn in module 5. Storing each fact once and linking by ID means that when Priya changes her email, it changes
 in one place, not in 32 orders.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Assuming an ID means the same thing in every table</span></p><code>customer_id = 8</code> and <code>order_id = 8</code> are unrelated rows. A number only links two tables when one column is declared
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Assuming an ID means the same thing in every table</span></p><p><code>customer_id = 8</code> and <code>order_id = 8</code> are unrelated rows. A number only links two tables when one column is declared
 as a foreign key to the other. Check the schema before matching columns: <code>orders.customer_id</code> points to
 <code>customers.customer_id</code>, never to <code>orders.order_id</code>.</p></aside>
 <h2 id="relationships">Relationships</h2>

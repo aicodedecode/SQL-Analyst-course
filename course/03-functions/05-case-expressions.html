@@ -101,7 +101,7 @@ ORDER BY unit_price DESC
 LIMIT 8;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>The ₹27,209 Nimbus Smartphone Pro comes out as Mid-range, because <code>&gt;= 500</code> is true for it and is tested first.
 With <code>&gt;=</code>, list the thresholds from highest to lowest; with <code>&lt;</code>, from lowest to highest.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Overlapping WHEN branches in the wrong order</span></p><code>CASE</code> never looks for the best match, only the first. If a row could satisfy two branches, the earlier one
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Overlapping WHEN branches in the wrong order</span></p><p><code>CASE</code> never looks for the best match, only the first. If a row could satisfy two branches, the earlier one
 wins. Order thresholds so each branch only sees the rows the previous ones rejected, then test the boundary
 values (499, 500, 1999, 2000) to be sure.</p></aside>
 <h2 id="else-and-what-happens-without-it">ELSE, and what happens without it</h2>
@@ -216,7 +216,7 @@ FROM employees
 WHERE employee_id &lt;= 10 OR gender IS NULL
 ORDER BY employee_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <h2 id="custom-sort-orders">Custom sort orders</h2>
-<p><code>ORDER BY region</code> sorts alphabetically (East, International, North, South, West). To impose a business order, sort
+<p><code>ORDER BY region</code> sorts the stores alphabetically (East, North, South, West). To impose a business order, sort
 by a <code>CASE</code> that maps each value to a number:</p>
 <figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Stores in the order the regional teams use</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Stores in the order the regional teams use</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> store_id, store_name, region
 <span class="k">FROM</span> stores
@@ -239,7 +239,7 @@ ORDER BY CASE region
          END,
          store_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>The <code>CASE</code> does not need to appear in the <code>SELECT</code> list. <code>store_name</code> breaks ties inside each region.</p>
-<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">CASE inside aggregates</span></p><code>CASE</code> becomes even more useful inside <code>SUM</code> and <code>COUNT</code>, for example counting cancelled and delivered orders
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">CASE inside aggregates</span></p><p><code>CASE</code> becomes even more useful inside <code>SUM</code> and <code>COUNT</code>, for example counting cancelled and delivered orders
 side by side in one row. That technique has its own lesson:
 <a href="../04-aggregation/04-conditional-aggregation.html">Conditional aggregation</a>.</p></aside>
 <h2 id="shortcuts-iif-and-if">Shortcuts: iif() and IF()</h2>
@@ -255,7 +255,7 @@ side by side in one row. That technique has its own lesson:
        iif(strftime(&#x27;%w&#x27;, order_date) IN (&#x27;0&#x27;, &#x27;6&#x27;), &#x27;Weekend&#x27;, &#x27;Weekday&#x27;) AS day_type
 FROM orders
 LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
-<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">CASE is portable, the shortcuts are not</span></p><code>CASE</code> works identically in every database. SQL Server has <code>IIF(condition, a, b)</code> (2012 and later) and SQLite has
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">CASE is portable, the shortcuts are not</span></p><p><code>CASE</code> works identically in every database. SQL Server has <code>IIF(condition, a, b)</code> (2012 and later) and SQLite has
 <code>iif()</code> (3.32 and later). MySQL uses <code>IF(condition, a, b)</code>. PostgreSQL has no shortcut, so use <code>CASE</code>. SQL Server
 also has <code>CHOOSE(index, a, b, c)</code> for mapping 1, 2, 3 to values. Keep the branch results the same type (all
 text or all numbers): PostgreSQL and SQL Server raise an error or convert unexpectedly when branches mix types.</p></aside>

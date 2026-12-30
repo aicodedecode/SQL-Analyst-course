@@ -178,7 +178,7 @@ WHERE product_name LIKE &#x27;orbit%&#x27;;</textarea></div><div class="ed-bar">
 </tr>
 </tbody>
 </table></div>
-<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Portable case-insensitive matching</span></p><code>LOWER(col) LIKE 'lowercase pattern%'</code> works the same in every database. In PostgreSQL, <code>ILIKE</code> is the
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Portable case-insensitive matching</span></p><p><code>LOWER(col) LIKE 'lowercase pattern%'</code> works the same in every database. In PostgreSQL, <code>ILIKE</code> is the
 idiomatic shortcut. Neither <code>ILIKE</code> nor SQLite's behavior exists in SQL Server, where case depends on
 collation.</p></aside>
 <figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name <span class="k">FROM</span> products <span class="k">WHERE</span> product_name <span class="k">ILIKE</span> <span class="s">&#x27;orbit%&#x27;</span>;
@@ -207,11 +207,13 @@ WHERE code LIKE &#x27;%\_%&#x27; ESCAPE &#x27;\&#x27;;</textarea></div><div clas
 experiment without changing the database. You will learn <code>WITH</code> properly in
 <a href="../06-subqueries-ctes/04-ctes.html">Common table expressions</a>; for now, read it as "here is a table called
 <code>promo_codes</code>".</p>
-<p>In the pattern, <code>\_</code> now means "a literal underscore", so the result is <code>SAVE_10</code> and <code>FLAT_50%</code>. The same trick finds a literal
-percent sign: <code>code LIKE '%\%%' ESCAPE '\'</code> returns <code>100%OFF</code> and <code>FLAT_50%</code>.</p>
+<p>In the pattern, <code>\_</code> now means "a literal underscore", so the result is <code>SAVE_10</code> and
+<code>FLAT_50%</code>. The same trick finds a literal percent sign: <code>code LIKE '%\%%' ESCAPE '\'</code> returns <code>100%OFF</code> and <code>FLAT_50%</code>.</p>
 <aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Default escape characters</span></p><p>SQLite and SQL Server have no default escape character, so you must write <code>ESCAPE</code>. PostgreSQL and MySQL treat
 backslash as the default escape, so <code>LIKE '%\_%'</code> works there without the clause. SQL Server also accepts a
-bracket class, <code>LIKE '%[_]%'</code>. Writing <code>ESCAPE '\'</code> explicitly works in all four.</p></aside>
+bracket class, <code>LIKE '%[_]%'</code>. An explicit <code>ESCAPE</code> with a character that is not special in string
+literals, such as <code>LIKE '%!_%' ESCAPE '!'</code>, works in all four. Avoid <code>ESCAPE '\'</code> in MySQL, where a backslash
+also escapes characters inside the string literal itself, so you would need <code>ESCAPE '\\'</code>.</p></aside>
 <figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> code <span class="k">FROM</span> promo_codes <span class="k">WHERE</span> code <span class="k">LIKE</span> <span class="s">&#x27;%[_]%&#x27;</span>;</code></pre></figure>
 <h2 id="glob-sqlites-case-sensitive-patterns">GLOB: SQLite's case-sensitive patterns</h2>
 <p>SQLite also has <code>GLOB</code>, which uses Unix file-name wildcards and is <strong>case-sensitive</strong>:</p>
@@ -255,7 +257,7 @@ FROM products
 WHERE product_name GLOB &#x27;*[0-9]*&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p><code>GLOB</code> exists only in SQLite. PostgreSQL uses regular expressions (<code>col ~ '[0-9]'</code>), MySQL uses
 <code>REGEXP '[0-9]'</code>, and SQL Server's <code>LIKE</code> itself accepts <code>[0-9]</code>. You will use these patterns again for data
-cleaning in <a href="../09-data-cleaning/02-cleaning-text.html">Cleaning and standardising text</a>.</p>
+cleaning in <a href="../09-data-cleaning/02-cleaning-text.html">Cleaning and standardizing text</a>.</p>
 <aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">Leading wildcards are slow on big tables</span></p><p>A pattern that starts with a fixed prefix (<code>'Orbit%'</code>) can use an index on the column. A pattern that starts
 with <code>%</code> must check every row. On Brightcart's tables this does not matter; on a billion-row table it does.
 More in <a href="../13-performance/03-sargable-queries.html">Writing index-friendly queries</a>.</p></aside>

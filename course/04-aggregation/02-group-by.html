@@ -121,7 +121,7 @@ FROM orders
 GROUP BY region;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>If you wanted one row per region and date, add the column to <code>GROUP BY</code>. The result then has many more rows,
 which is a different question.</p>
-<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">How other databases enforce the rule</span></p><strong>PostgreSQL</strong>: error <code>column "orders.order_date" must appear in the GROUP BY clause or be used in an aggregate
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">How other databases enforce the rule</span></p><p><strong>PostgreSQL</strong>: error <code>column "orders.order_date" must appear in the GROUP BY clause or be used in an aggregate
 function</code>. It does allow other columns of a table when you group by that table's primary key, because they are
 then guaranteed to have one value. <strong>SQL Server</strong>: error 8120, <code>Column 'orders.order_date' is invalid in the
 select list because it is not contained in either an aggregate function or the GROUP BY clause</code>; no exceptions.
@@ -190,8 +190,8 @@ accepts neither, so repeating the expression is the portable habit.</p>
 <aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">GROUP BY does not sort</span></p><p>Results often come back in group order, but no database promises it. Add <code>ORDER BY</code> whenever order matters,
 especially for months.</p></aside>
 <h2 id="money-by-group-the-general-ledger">Money by group: the general ledger</h2>
-<p><code>gl_transactions</code> holds every accounting posting, with revenue positive and costs negative. Grouping it by year
-and account gives a compact profit and loss view:</p>
+<p><code>gl_transactions</code> holds every accounting posting, with revenue positive and costs negative. Grouping one year of it
+by account gives a compact profit and loss view:</p>
 <figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Net amount per account, 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Net amount per account, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> account_id,
        <span class="f">COUNT</span>(*)              <span class="k">AS</span> postings,
        <span class="f">ROUND</span>(<span class="f">SUM</span>(amount), <span class="m">2</span>) <span class="k">AS</span> net_amount

@@ -136,7 +136,7 @@ ORDER BY revenue DESC;</textarea></div><div class="ed-bar"><button type="button"
 <p>Read <code>SUM(SUM(...)) OVER ()</code> from the inside out: the inner <code>SUM</code> is the regular aggregate, one value per region;
 the outer <code>SUM(...) OVER ()</code> adds those five values across all rows of the grouped result. West and South
 together bring in about two thirds of 2025 revenue.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Putting a window function in WHERE</span></p><code>WHERE</code> runs before window functions are computed, so the value does not exist yet when rows are being filtered.
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Putting a window function in WHERE</span></p><p><code>WHERE</code> runs before window functions are computed, so the value does not exist yet when rows are being filtered.
 The query below fails. To filter on a window result, compute it in a subquery or CTE and filter in the outer
 query (you will do this in the next lesson).</p></aside>
 <figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, category, unit_price

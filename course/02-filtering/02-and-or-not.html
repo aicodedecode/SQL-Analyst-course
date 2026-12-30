@@ -152,7 +152,7 @@ FROM orders
 WHERE region = &#x27;South&#x27;
   AND (status = &#x27;Cancelled&#x27; OR status = &#x27;Returned&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>The answer is 109. Same words, two different numbers, and nothing in the first result looks wrong at a glance.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Mixing AND and OR without parentheses</span></p><code>WHERE region = 'South' AND status = 'Cancelled' OR status = 'Returned'</code> silently includes returned orders from
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Mixing AND and OR without parentheses</span></p><p><code>WHERE region = 'South' AND status = 'Cancelled' OR status = 'Returned'</code> silently includes returned orders from
 every region. Whenever a <code>WHERE</code> clause contains both <code>AND</code> and <code>OR</code>, put parentheses around each <code>OR</code> group,
 even when you believe the default order happens to be what you want. The next reader should not need to know
 the precedence rules to trust your query.</p>
@@ -212,7 +212,7 @@ FROM products
 WHERE category &lt;&gt; &#x27;Books&#x27;
   AND category &lt;&gt; &#x27;Grocery&#x27;
 ORDER BY category, product_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
-<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">NOT and missing values</span></p><code>NOT (discount_code = 'DIWALI10')</code> does not return orders that have no discount code at all, because a
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">NOT and missing values</span></p><p><code>NOT (discount_code = 'DIWALI10')</code> does not return orders that have no discount code at all, because a
 comparison with NULL is neither true nor false. You will see why, and how to fix it, in
 <a href="05-null-logic.html">NULL and three-valued logic</a>.</p></aside>
 <h2 id="boolean-columns-and-flags">Boolean columns and flags</h2>

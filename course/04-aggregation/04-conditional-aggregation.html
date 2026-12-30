@@ -72,7 +72,7 @@ an equivalent way to count:</p>
        COUNT(CASE WHEN status = &#x27;Cancelled&#x27; THEN 1 ELSE 0 END)   AS broken_count
 FROM orders;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p>The first two return 211. The third returns 2,957, every order, because 0 is a value and <code>COUNT</code> counts values.</p>
-<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">COUNT with ELSE 0</span></p><code>COUNT(CASE WHEN ... THEN 1 ELSE 0 END)</code> counts every row, because 0 is not NULL. Pair <code>SUM</code> with <code>ELSE 0</code>, or
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">COUNT with ELSE 0</span></p><p><code>COUNT(CASE WHEN ... THEN 1 ELSE 0 END)</code> counts every row, because 0 is not NULL. Pair <code>SUM</code> with <code>ELSE 0</code>, or
 <code>COUNT</code> with no <code>ELSE</code>. Pick one style for your team and use it consistently.</p></aside>
 <h2 id="summing-amounts-conditionally">Summing amounts conditionally</h2>
 <p>The <code>THEN</code> branch can return any value, not just 1. Return the amount you want to total and you get conditional
@@ -177,7 +177,7 @@ GROUP BY department_id
 ORDER BY department_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <p><code>FILTER</code> works with any aggregate: <code>SUM(amount) FILTER (WHERE account_id = 4000)</code>,
 <code>AVG(salary) FILTER (WHERE ...)</code>.</p>
-<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Who supports FILTER and boolean sums</span></p><code>FILTER (WHERE ...)</code> works in <strong>PostgreSQL</strong> (9.4+) and <strong>SQLite</strong> (3.30+). <strong>SQL Server</strong> and <strong>MySQL</strong> do not
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Who supports FILTER and boolean sums</span></p><p><code>FILTER (WHERE ...)</code> works in <strong>PostgreSQL</strong> (9.4+) and <strong>SQLite</strong> (3.30+). <strong>SQL Server</strong> and <strong>MySQL</strong> do not
 support it; use <code>SUM(CASE ...)</code> there. SQLite and MySQL also treat a comparison as 1 or 0, so <code>SUM(status = 'Cancelled')</code>
 counts matches. PostgreSQL rejects summing a boolean (<code>function sum(boolean) does not exist</code>) unless you cast it,
 <code>SUM((status = 'Cancelled')::int)</code>, and SQL Server does not allow a bare comparison in <code>SELECT</code> at all. <code>CASE</code>

@@ -104,8 +104,9 @@ This "long" shape (one row per metric) is easy to extend, easy to load into a sp
 compare across periods. Notes on getting it right:
 
 - The `value` column must have one type. The first branch casts to `REAL` so that a later branch returning a
-  decimal (an average, a rate) fits. PostgreSQL and SQL Server need this to be explicit; `CAST(... AS NUMERIC(18, 2))`
-  is a common choice there.
+  decimal (an average, a rate) fits. PostgreSQL and SQL Server resolve mixed numeric branches to a common type on
+  their own, but an explicit cast such as `CAST(... AS NUMERIC(18, 2))` keeps the output type predictable, and a
+  text branch mixed with numbers fails there.
 - Each metric keeps its own filter, so you can mix "during 2025" metrics with "as of today" metrics. Say which is which
   in the label, as above.
 - A `line` number fixes the display order.
