@@ -82,3 +82,9 @@ Pages > Build and deployment > Source to **GitHub Actions**. Every push to `main
 
 Code: [MIT](LICENSE). Lessons, exercises and datasets: [CC BY 4.0](LICENSE-CONTENT.md).
 Fonts (Source Sans 3, Fraunces, JetBrains Mono): SIL Open Font License. sql.js: MIT.
+
+## Creators
+
+Created by **Harsh Vardhan Singh** (Paytm) and **Abhit Tomar**.
+
+This course is now also part of the combined [Data Analyst Course](https://aicodedecode.github.io/data-analyst-course/) (Excel, SQL, Power BI and career prep in one path).

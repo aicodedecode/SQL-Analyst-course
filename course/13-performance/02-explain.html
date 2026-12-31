@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reading EXPLAIN plans | SQL for Data Analysts</title>
 <meta name="description" content="Reading EXPLAIN plans: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Before you ask an engineer for help with a slow query, or propose an index, you attach its plan; reading it yourself often finds the problem in minutes.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
 <link rel="canonical" href="https://aicodedecode.github.io/SQL-Analyst-course/course/13-performance/02-explain.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Reading EXPLAIN plans | SQL for Data Analysts">
@@ -34,6 +35,7 @@
     </div>
   </div>
 </header>
+<p class="new-course">New: this course is now part of the free <a href="https://aicodedecode.github.io/data-analyst-course/">Data Analyst Course</a>, with SQL, Power BI and more in one learning path.</p>
 <main id="main" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/13-performance/index.html">13 Query performance</a></li><li aria-current="page">Reading EXPLAIN plans</li></ol></nav>
 <div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 13</span><span class="ln-title">Query performance</span></summary><ol><li><a href="../../course/13-performance/01-how-queries-run.html" data-lesson="13-performance/01-how-queries-run"><span class="ls-n">1</span><span class="ls-t">How a database runs your query</span></a></li><li><a href="../../course/13-performance/02-explain.html" aria-current="page" data-lesson="13-performance/02-explain"><span class="ls-n">2</span><span class="ls-t">Reading EXPLAIN plans</span></a></li><li><a href="../../course/13-performance/03-sargable-queries.html" data-lesson="13-performance/03-sargable-queries"><span class="ls-n">3</span><span class="ls-t">Writing index-friendly queries</span></a></li><li><a href="../../course/13-performance/04-efficient-patterns.html" data-lesson="13-performance/04-efficient-patterns"><span class="ls-n">4</span><span class="ls-t">Efficient query patterns</span></a></li><li><a href="../../course/13-performance/quiz.html" class="ls-quiz" data-quiz="13-performance"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="13-performance/02-explain"><header class="lesson-head"><p class="kicker">Module 13 · Lesson 2 of 4 · 35 min</p><h1>Reading EXPLAIN plans</h1><p class="job"><span class="job-label">On the job</span> Before you ask an engineer for help with a slow query, or propose an index, you attach its plan; reading it yourself often finds the problem in minutes.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Get a query plan with EXPLAIN QUERY PLAN in SQLite and read SCAN, SEARCH, COVERING INDEX and TEMP B-TREE lines</li><li>Use a plan to decide which index would help, and confirm the change with a second plan</li><li>Read estimated versus actual rows in PostgreSQL EXPLAIN ANALYZE and SQL Server actual execution plans</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The customer service team says their "order history" screen query is slow. You could guess, or you could ask
@@ -318,6 +320,7 @@ WHERE event_time &gt;= &#x27;2025-11-15&#x27;
 <footer class="site-foot">
   <div class="foot-in">
     <p><strong>SQL for Data Analysts</strong>, a free course from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/SQL-Analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>.</p>
     <p>Brightcart and every person in the datasets are fictional. Your progress is stored only in this browser. <a href="../../about.html">About and data</a> · <a href="https://github.com/aicodedecode/SQL-Analyst-course">Source on GitHub</a></p>
   </div>
 </footer>

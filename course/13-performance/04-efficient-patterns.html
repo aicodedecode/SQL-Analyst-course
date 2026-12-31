@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Efficient query patterns | SQL for Data Analysts</title>
 <meta name="description" content="Efficient query patterns: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. On a warehouse billed by bytes scanned, or a shared database where your report competes with everyone else&#x27;s, these habits decide whether your query takes seconds or holds up the team ">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
 <link rel="canonical" href="https://aicodedecode.github.io/SQL-Analyst-course/course/13-performance/04-efficient-patterns.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Efficient query patterns | SQL for Data Analysts">
@@ -34,6 +35,7 @@
     </div>
   </div>
 </header>
+<p class="new-course">New: this course is now part of the free <a href="https://aicodedecode.github.io/data-analyst-course/">Data Analyst Course</a>, with SQL, Power BI and more in one learning path.</p>
 <main id="main" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/13-performance/index.html">13 Query performance</a></li><li aria-current="page">Efficient query patterns</li></ol></nav>
 <div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 13</span><span class="ln-title">Query performance</span></summary><ol><li><a href="../../course/13-performance/01-how-queries-run.html" data-lesson="13-performance/01-how-queries-run"><span class="ls-n">1</span><span class="ls-t">How a database runs your query</span></a></li><li><a href="../../course/13-performance/02-explain.html" data-lesson="13-performance/02-explain"><span class="ls-n">2</span><span class="ls-t">Reading EXPLAIN plans</span></a></li><li><a href="../../course/13-performance/03-sargable-queries.html" data-lesson="13-performance/03-sargable-queries"><span class="ls-n">3</span><span class="ls-t">Writing index-friendly queries</span></a></li><li><a href="../../course/13-performance/04-efficient-patterns.html" aria-current="page" data-lesson="13-performance/04-efficient-patterns"><span class="ls-n">4</span><span class="ls-t">Efficient query patterns</span></a></li><li><a href="../../course/13-performance/quiz.html" class="ls-quiz" data-quiz="13-performance"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="13-performance/04-efficient-patterns"><header class="lesson-head"><p class="kicker">Module 13 · Lesson 4 of 4 · 35 min</p><h1>Efficient query patterns</h1><p class="job"><span class="job-label">On the job</span> On a warehouse billed by bytes scanned, or a shared database where your report competes with everyone else's, these habits decide whether your query takes seconds or holds up the team for an hour.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Reduce the rows and columns a query reads by filtering early and naming columns</li><li>Choose between EXISTS, IN and JOIN for "has at least one" questions, and NOT EXISTS for "has none"</li><li>Pre-aggregate before joining, prefer UNION ALL, and replace correlated subqueries on big tables</li><li>Explore large tables cheaply without being misled by LIMIT</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Your query works on the sample data and returns the right answer. Then it runs against two years of production
@@ -387,6 +389,7 @@ could contain NULLs?</p></div><div class="opts" role="radiogroup" aria-labelledb
 <footer class="site-foot">
   <div class="foot-in">
     <p><strong>SQL for Data Analysts</strong>, a free course from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/SQL-Analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>.</p>
     <p>Brightcart and every person in the datasets are fictional. Your progress is stored only in this browser. <a href="../../about.html">About and data</a> · <a href="https://github.com/aicodedecode/SQL-Analyst-course">Source on GitHub</a></p>
   </div>
 </footer>

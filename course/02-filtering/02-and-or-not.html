@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Combining conditions with AND, OR and NOT | SQL for Data Analysts</title>
 <meta name="description" content="Combining conditions with AND, OR and NOT: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Real requests rarely have one condition (&quot;cancelled or returned orders from the South in 2025&quot;), and a missing pair of parentheses is one of the most common reasons an">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
 <link rel="canonical" href="https://aicodedecode.github.io/SQL-Analyst-course/course/02-filtering/02-and-or-not.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Combining conditions with AND, OR and NOT | SQL for Data Analysts">
@@ -34,6 +35,7 @@
     </div>
   </div>
 </header>
+<p class="new-course">New: this course is now part of the free <a href="https://aicodedecode.github.io/data-analyst-course/">Data Analyst Course</a>, with SQL, Power BI and more in one learning path.</p>
 <main id="main" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/02-filtering/index.html">02 Filtering rows</a></li><li aria-current="page">Combining conditions with AND, OR and NOT</li></ol></nav>
 <div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 02</span><span class="ln-title">Filtering rows</span></summary><ol><li><a href="../../course/02-filtering/01-where.html" data-lesson="02-filtering/01-where"><span class="ls-n">1</span><span class="ls-t">Filtering with WHERE</span></a></li><li><a href="../../course/02-filtering/02-and-or-not.html" aria-current="page" data-lesson="02-filtering/02-and-or-not"><span class="ls-n">2</span><span class="ls-t">Combining conditions with AND, OR and NOT</span></a></li><li><a href="../../course/02-filtering/03-in-and-between.html" data-lesson="02-filtering/03-in-and-between"><span class="ls-n">3</span><span class="ls-t">IN and BETWEEN</span></a></li><li><a href="../../course/02-filtering/04-like-patterns.html" data-lesson="02-filtering/04-like-patterns"><span class="ls-n">4</span><span class="ls-t">Pattern matching with LIKE</span></a></li><li><a href="../../course/02-filtering/05-null-logic.html" data-lesson="02-filtering/05-null-logic"><span class="ls-n">5</span><span class="ls-t">NULL and three-valued logic</span></a></li><li><a href="../../course/02-filtering/quiz.html" class="ls-quiz" data-quiz="02-filtering"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="02-filtering/02-and-or-not"><header class="lesson-head"><p class="kicker">Module 02 · Lesson 2 of 5 · 30 min</p><h1>Combining conditions with AND, OR and NOT</h1><p class="job"><span class="job-label">On the job</span> Real requests rarely have one condition ("cancelled or returned orders from the South in 2025"), and a missing pair of parentheses is one of the most common reasons an analyst's number is wrong.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Combine conditions with AND, OR and NOT and predict which rows they keep</li><li>Explain operator precedence (NOT, then AND, then OR) and use parentheses to control it</li><li>Rewrite a negated condition with De Morgan's laws</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The returns team asks: "How many orders from the South region were cancelled or returned?" That question has
@@ -294,6 +296,7 @@ WHERE (segment = &#x27;Corporate&#x27; OR segment = &#x27;Small Business&#x27;)
 <footer class="site-foot">
   <div class="foot-in">
     <p><strong>SQL for Data Analysts</strong>, a free course from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/SQL-Analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>.</p>
     <p>Brightcart and every person in the datasets are fictional. Your progress is stored only in this browser. <a href="../../about.html">About and data</a> · <a href="https://github.com/aicodedecode/SQL-Analyst-course">Source on GitHub</a></p>
   </div>
 </footer>

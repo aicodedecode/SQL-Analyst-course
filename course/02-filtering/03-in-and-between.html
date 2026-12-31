@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IN and BETWEEN | SQL for Data Analysts</title>
 <meta name="description" content="IN and BETWEEN: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Lists (&quot;only these five stores&quot;) and ranges (&quot;prices from 500 to 1,000&quot;, &quot;orders in March&quot;) appear in nearly every report filter, and the NOT IN and BETWEEN-on-timestamps traps are favorite inte">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
 <link rel="canonical" href="https://aicodedecode.github.io/SQL-Analyst-course/course/02-filtering/03-in-and-between.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="IN and BETWEEN | SQL for Data Analysts">
@@ -34,6 +35,7 @@
     </div>
   </div>
 </header>
+<p class="new-course">New: this course is now part of the free <a href="https://aicodedecode.github.io/data-analyst-course/">Data Analyst Course</a>, with SQL, Power BI and more in one learning path.</p>
 <main id="main" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/02-filtering/index.html">02 Filtering rows</a></li><li aria-current="page">IN and BETWEEN</li></ol></nav>
 <div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 02</span><span class="ln-title">Filtering rows</span></summary><ol><li><a href="../../course/02-filtering/01-where.html" data-lesson="02-filtering/01-where"><span class="ls-n">1</span><span class="ls-t">Filtering with WHERE</span></a></li><li><a href="../../course/02-filtering/02-and-or-not.html" data-lesson="02-filtering/02-and-or-not"><span class="ls-n">2</span><span class="ls-t">Combining conditions with AND, OR and NOT</span></a></li><li><a href="../../course/02-filtering/03-in-and-between.html" aria-current="page" data-lesson="02-filtering/03-in-and-between"><span class="ls-n">3</span><span class="ls-t">IN and BETWEEN</span></a></li><li><a href="../../course/02-filtering/04-like-patterns.html" data-lesson="02-filtering/04-like-patterns"><span class="ls-n">4</span><span class="ls-t">Pattern matching with LIKE</span></a></li><li><a href="../../course/02-filtering/05-null-logic.html" data-lesson="02-filtering/05-null-logic"><span class="ls-n">5</span><span class="ls-t">NULL and three-valued logic</span></a></li><li><a href="../../course/02-filtering/quiz.html" class="ls-quiz" data-quiz="02-filtering"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="02-filtering/03-in-and-between"><header class="lesson-head"><p class="kicker">Module 02 · Lesson 3 of 5 · 30 min</p><h1>IN and BETWEEN</h1><p class="job"><span class="job-label">On the job</span> Lists ("only these five stores") and ranges ("prices from 500 to 1,000", "orders in March") appear in nearly every report filter, and the NOT IN and BETWEEN-on-timestamps traps are favorite interview questions.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Replace chains of OR with IN, and explain why NOT IN returns nothing when the list contains NULL</li><li>Filter inclusive ranges with BETWEEN and know when a half-open range is safer</li><li>Recognize how NOT IN and BETWEEN treat rows whose value is NULL</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The operations lead asks: "How many orders did stores 1, 3 and 5 take, and which products sit in our ₹500 to
@@ -244,6 +246,7 @@ WHERE customer_id NOT IN (SELECT referred_by FROM customers);
 <footer class="site-foot">
   <div class="foot-in">
     <p><strong>SQL for Data Analysts</strong>, a free course from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/SQL-Analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>.</p>
     <p>Brightcart and every person in the datasets are fictional. Your progress is stored only in this browser. <a href="../../about.html">About and data</a> · <a href="https://github.com/aicodedecode/SQL-Analyst-course">Source on GitHub</a></p>
   </div>
 </footer>

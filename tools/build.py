@@ -163,6 +163,7 @@ def render_block(b, ctx, mode="lesson"):
         ctx.n_ex += 1
         xid = f"{ctx.page_id}#e{ctx.n_ex}"
         title = b["title"] or f"Exercise {ctx.n_ex}"
+        title = re.sub(r"^(\d+)\. ", r"\1\\. ", title)  # "1. Title" must not become a Markdown list inside the heading
         meta = []
         if b.get("level"):
             meta.append(f'<span class="tag tag-{esc(b["level"].lower())}">{esc(b["level"])}</span>')
@@ -252,6 +253,7 @@ def page(rel_path, title, body, desc, section="", scripts=(), body_class="", cru
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(og_title or full_title)}">
@@ -281,6 +283,7 @@ def page(rel_path, title, body, desc, section="", scripts=(), body_class="", cru
     </div>
   </div>
 </header>
+<p class="new-course">New: this course is now part of the free <a href="https://aicodedecode.github.io/data-analyst-course/">Data Analyst Course</a>, with SQL, Power BI and more in one learning path.</p>
 <main id="main" tabindex="-1">
 {crumb_html}
 {body}
@@ -288,6 +291,7 @@ def page(rel_path, title, body, desc, section="", scripts=(), body_class="", cru
 <footer class="site-foot">
   <div class="foot-in">
     <p><strong>SQL for Data Analysts</strong>, a free course from beginner to job-ready. Code under the <a href="{REPO_URL}/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>.</p>
     <p>Brightcart and every person in the datasets are fictional. Your progress is stored only in this browser. <a href="{r}about.html">About and data</a> · <a href="{REPO_URL}">Source on GitHub</a></p>
   </div>
 </footer>

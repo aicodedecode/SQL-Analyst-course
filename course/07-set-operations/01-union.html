@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UNION and UNION ALL | SQL for Data Analysts</title>
 <meta name="description" content="UNION and UNION ALL: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Stacking results from similar sources, such as this year&#x27;s and last year&#x27;s extracts, customers and employees in one contact list, or several event types in one timeline, is a weekly task, a">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
 <link rel="canonical" href="https://aicodedecode.github.io/SQL-Analyst-course/course/07-set-operations/01-union.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="UNION and UNION ALL | SQL for Data Analysts">
@@ -34,6 +35,7 @@
     </div>
   </div>
 </header>
+<p class="new-course">New: this course is now part of the free <a href="https://aicodedecode.github.io/data-analyst-course/">Data Analyst Course</a>, with SQL, Power BI and more in one learning path.</p>
 <main id="main" tabindex="-1">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/07-set-operations/index.html">07 Set operations</a></li><li aria-current="page">UNION and UNION ALL</li></ol></nav>
 <div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 07</span><span class="ln-title">Set operations</span></summary><ol><li><a href="../../course/07-set-operations/01-union.html" aria-current="page" data-lesson="07-set-operations/01-union"><span class="ls-n">1</span><span class="ls-t">UNION and UNION ALL</span></a></li><li><a href="../../course/07-set-operations/02-intersect-except.html" data-lesson="07-set-operations/02-intersect-except"><span class="ls-n">2</span><span class="ls-t">INTERSECT and EXCEPT</span></a></li><li><a href="../../course/07-set-operations/03-reporting-with-sets.html" data-lesson="07-set-operations/03-reporting-with-sets"><span class="ls-n">3</span><span class="ls-t">Building reports with set operations</span></a></li><li><a href="../../course/07-set-operations/quiz.html" class="ls-quiz" data-quiz="07-set-operations"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="07-set-operations/01-union"><header class="lesson-head"><p class="kicker">Module 07 · Lesson 1 of 3 · 30 min</p><h1>UNION and UNION ALL</h1><p class="job"><span class="job-label">On the job</span> Stacking results from similar sources, such as this year's and last year's extracts, customers and employees in one contact list, or several event types in one timeline, is a weekly task, and choosing UNION ALL over UNION is often the difference between a correct count and a silently wrong one.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Stack the results of two or more queries with UNION and UNION ALL</li><li>Choose UNION ALL by default and explain when UNION's de-duplication is worth its cost</li><li>Apply the column-count, column-type, naming and ORDER BY rules of set operations</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The operations team asks for "one list of every city where Brightcart has customers, a store or staff". The answer
@@ -292,6 +294,7 @@ SELECT location AS office FROM employees;
 <footer class="site-foot">
   <div class="foot-in">
     <p><strong>SQL for Data Analysts</strong>, a free course from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/SQL-Analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>.</p>
     <p>Brightcart and every person in the datasets are fictional. Your progress is stored only in this browser. <a href="../../about.html">About and data</a> · <a href="https://github.com/aicodedecode/SQL-Analyst-course">Source on GitHub</a></p>
   </div>
 </footer>
